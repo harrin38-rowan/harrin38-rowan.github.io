@@ -56,7 +56,8 @@ for (j in 1:191) {
   
 }
 ```
-#Introduction
+
+# Introduction
 League of Legends is a multiplayer online video game with tens of millions of players around the world. At the start of a match, you select a character. You can then spend gold you collect throughout the match on items to make your character stronger. These items will be the focus of our analysis.
 
 Each item provides your character with a selection of stats, each improving a different aspect of your character. The game has nearly 200 items, each providing at least one of twenty-five different stats. Some items also provide so-called passive effects, which cannot be quantified with just data entries. Suppose we wanted to determine the equivalent gold cost of these passives, or perhaps the relative gold efficiency of a given item, or even just the value-per-point of a specific stat. 
