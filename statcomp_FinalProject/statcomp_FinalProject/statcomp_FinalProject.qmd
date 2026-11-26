@@ -1,0 +1,118 @@
+---
+title: "Final Project"
+format: 
+  html: 
+    output-file: "final_project.html"
+---
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(reactable)
+library(plotly)
+library(crosstalk)
+library(leaflet)
+```
+
+```{r}
+#| code-fold: true
+#| warning: false
+df2 = read.csv("League_Items.csv") 
+
+df= df2|>
+  mutate(
+ Gold.Cost = ifelse(Gold.Cost == ".",
+ (0), Gold.Cost)) 
+df$Gold.Cost = as.numeric(df$Gold.Cost)
+
+reactable(df, defaultPageSize = 10, searchable = T, defaultColDef = colDef(sortNALast = TRUE))
+
+```
+
+# ADD TAGS
+```{r}
+#| code-fold: true
+#| warning: false
+df$TAGS = 0*c(1:nrow(df))
+
+tags_vector = c("HP","AR","MR","AD","AS","CRIT","AP","AH","MANA","H&SP","MP5","LETH")
+test2=0*(1:12)
+key_vector = c("HP","AR","MR","AD","AS","CRIT","AP","AH","MANA","H&SP","MP5","LETH")
+
+for (j in 1:191) {
+  for (i in 1:12) {
+    tags_vector[i] = df[j,4+i]
+    if (is.na(tags_vector[i]) == F  ) {
+      test2[i]=TRUE
+    } else{
+      test2[i]=FALSE
+    }
+  }
+  
+  df[j,30] = paste(key_vector[as.logical(test2)], collapse = " ")
+  
+}
+```
+
+```{r}
+#| code-fold: true
+#| warning: false
+sd <- SharedData$new(df, key = ~Item.Name)
+
+filter_checkbox("artist_checkbox", "Item Type", sd, ~Type, inline = T)
+
+filter_slider("name", "Gold Cost", sd, ~(Gold.Cost))
+
+reactable(sd, defaultPageSize = 10)
+```
+
+
+# ATTACK DAMAGE
+```{r}
+#| code-fold: true
+#| warning: false
+df_ad= df |>
+  filter(Attack.Damage > 0, Type != "Gift")
+sd_ad= SharedData$new(df_ad)
+
+bscols(plot_ly(sd_ad, x= ~Gold.Cost, y=~Attack.Damage, type = "scatter", mode = 'markers', color = ~Type ),
+plot_ly(sd_ad, x= ~Gold.Cost, y=~Lethality, type = "scatter", mode = 'markers', color = ~Type )
+)
+
+```
+
+
+#CORRELATIONS
+```{r}
+#| code-fold: true
+#| warning: false
+
+bscols(plot_ly(sd, x= ~Gold.Cost, y=~Health, type = "scatter", mode = 'markers' ),
+plot_ly(sd, x= ~Gold.Cost, y=~Armor, type = "scatter", mode = 'markers' ))
+
+bscols(plot_ly(sd, x= ~Gold.Cost, y=~Magic.Resistance, type = "scatter", mode = 'markers' ),
+plot_ly(sd, x= ~Gold.Cost, y=~Attack.Damage, type = "scatter", mode = 'markers' ))
+
+bscols(plot_ly(sd, x= ~Gold.Cost, y=~Attack.Speed, type = "scatter", mode = 'markers' ),
+plot_ly(sd, x= ~Gold.Cost, y=~Ability.Power, type = "scatter", mode = 'markers' ))
+
+bscols(
+plot_ly(sd, x= ~Gold.Cost, y=~Ability.Haste, type = "scatter", mode = 'markers' ),
+plot_ly(sd, x= ~Gold.Cost, y=~Lethality, type = "scatter", mode = 'markers' ))
+# widths = c(8,8,8,8,8,8,8,8)
+
+
+
+```
+
+```{r}
+#| code-fold: true
+#| warning: false
+
+
+```
+

@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Final Project</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="statcomp_FinalProject_files/libs/clipboard/clipboard.min.js"></script>
+<script src="statcomp_FinalProject_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="statcomp_FinalProject_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="statcomp_FinalProject_files/libs/quarto-html/popper.min.js"></script>
+<script src="statcomp_FinalProject_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="statcomp_FinalProject_files/libs/quarto-html/anchor.min.js"></script>
+<link href="statcomp_FinalProject_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="statcomp_FinalProject_files/libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="statcomp_FinalProject_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="statcomp_FinalProject_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="statcomp_FinalProject_files/libs/bootstrap/bootstrap-215b371544c282197b31c8aa00ce3677.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="statcomp_FinalProject_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="statcomp_FinalProject_files/libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="statcomp_FinalProject_files/libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/ionrangeslider-javascript-2.3.1/js/ion.rangeSlider.min.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/strftime-0.9.2/strftime-min.js"></script>
+
+<link href="statcomp_FinalProject_files/libs/ionrangeslider-css-2.3.1/css/ion.rangeSlider.css" rel="stylesheet">
+
+<script src="statcomp_FinalProject_files/libs/core-js-2.5.3/shim.min.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/react-18.2.0/react.min.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/react-18.2.0/react-dom.min.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/reactwidget-2.0.0/react-tools.js"></script>
+
+<link href="statcomp_FinalProject_files/libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+
+<script src="statcomp_FinalProject_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<link href="statcomp_FinalProject_files/libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+
+<script src="statcomp_FinalProject_files/libs/reactable-binding-0.4.5/reactable.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/plotly-binding-4.12.1/plotly.js"></script>
+
+<script src="statcomp_FinalProject_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<link href="statcomp_FinalProject_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="statcomp_FinalProject_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="statcomp_FinalProject_files/libs/bootstrap-grid-3.4.1/bootstrap-grid.min.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Final Project</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df<span class="sc">$</span>TAGS <span class="ot">=</span> <span class="dv">0</span><span class="sc">*</span><span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(df))</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>tags_vector <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HP"</span>,<span class="st">"AR"</span>,<span class="st">"MR"</span>,<span class="st">"AD"</span>,<span class="st">"AS"</span>,<span class="st">"CRIT"</span>,<span class="st">"AP"</span>,<span class="st">"AH"</span>,<span class="st">"MANA"</span>,<span class="st">"H&amp;SP"</span>,<span class="st">"MP5"</span>,<span class="st">"LETH"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>test2<span class="ot">=</span><span class="dv">0</span><span class="sc">*</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>)</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>key_vector <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"HP"</span>,<span class="st">"AR"</span>,<span class="st">"MR"</span>,<span class="st">"AD"</span>,<span class="st">"AS"</span>,<span class="st">"CRIT"</span>,<span class="st">"AP"</span>,<span class="st">"AH"</span>,<span class="st">"MANA"</span>,<span class="st">"H&amp;SP"</span>,<span class="st">"MP5"</span>,<span class="st">"LETH"</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">191</span>) {</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">12</span>) {</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    tags_vector[i] <span class="ot">=</span> df[j,<span class="dv">4</span><span class="sc">+</span>i]</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(tags_vector[i]) <span class="sc">==</span> F  ) {</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>      test2[i]<span class="ot">=</span><span class="cn">TRUE</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    } <span class="cf">else</span>{</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>      test2[i]<span class="ot">=</span><span class="cn">FALSE</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>  df[j,<span class="dv">30</span>] <span class="ot">=</span> <span class="fu">paste</span>(key_vector[<span class="fu">as.logical</span>(test2)], <span class="at">collapse =</span> <span class="st">" "</span>)</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>#Introduction League of Legends is a multiplayer online video game with tens of millions of players around the world. At the start of a match, you select a character. You can then spend gold you collect throughout the match on items to make your character stronger. These items will be the focus of our analysis.</p>
+<p>Each item provides your character with a selection of stats, each improving a different aspect of your character. The game has nearly 200 items, each providing at least one of twenty-five different stats. Some items also provide so-called passive effects, which cannot be quantified with just data entries. Suppose we wanted to determine the equivalent gold cost of these passives, or perhaps the relative gold efficiency of a given item, or even just the value-per-point of a specific stat.</p>
+<section id="filterable-table" class="level1">
+<h1>Filterable Table</h1>
+<p>Let us begin by first familiarizing ourselves with the dataset. Here, we can see every item’s name, gold cost, and stats provided. A passive of 0 means the item has no passive, while a passive of 1 means the item does possess a passive.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>sd <span class="ot">&lt;-</span> SharedData<span class="sc">$</span><span class="fu">new</span>(df, <span class="at">key =</span> <span class="sc">~</span>Item.Name)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">filter_checkbox</span>(<span class="st">"artist_checkbox"</span>, <span class="st">"Item Type"</span>, sd, <span class="sc">~</span>Type, <span class="at">inline =</span> T)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div id="artist_checkbox" class="form-group crosstalk-input-checkboxgroup crosstalk-input">
+<label class="control-label" for="artist_checkbox">Item Type</label>
+<div class="crosstalk-options-group">
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Basic">
+<span>Basic</span>
+</label>
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Boot">
+<span>Boot</span>
+</label>
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Epic">
+<span>Epic</span>
+</label>
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Gift">
+<span>Gift</span>
+</label>
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Legendary">
+<span>Legendary</span>
+</label>
+<label class="checkbox-inline">
+<input type="checkbox" name="artist_checkbox" value="Starter">
+<span>Starter</span>
+</label>
+</div>
+<script type="application/json" data-for="artist_checkbox">{
+  "map": {
+    "Basic": ["Amplifying Tome", "B. F. Sword", "Blasting Wand", "Cloak of Agility", "Cloth Armor", "Dagger", "Faerie Charm", "Glowing Mote", "Long Sword", "Needlessly Large Rod", "Null-Magic Mantle", "Pickaxe", "Rejuvenation Bead", "Ruby Crystal", "Sapphire Crystal"],
+    "Boot": ["Berserker's Greaves", "Boots", "Boots of Swiftness", "Gluttonous Greaves", "Gluttonous Greaves (Stacked)", "Ionian Boots of Lucidity", "Mercury's Treads", "Plated Steelcaps", "Sorcerer's Shoes"],
+    "Epic": ["Aether Wisp", "Bami's Cinder", "Bandleglass Mirror", "Blighting Jewel", "Bramble Vest", "Catalyst of Aeons", "Caulfield's Warhammer", "Chain Vest", "Crystalline Bracer", "Executioner's Calling", "Fated Ashes", "Fiendish Codex", "Forbidden Idol", "Giant's Belt", "Glacial Buckler", "Haunting Guise", "Hearthbound Axe", "Hexdrinker", "Hextech Alternator", "Kindlegem", "Last Whisper", "Lifeline", "Lost Chapter", "Negatron Cloak", "Noonquiver", "Oblivion Orb", "Phage", "Quicksilver Sash", "Rectrix", "Recurve Bow", "Scout's Slingshot", "Seeker's Armguard", "Serrated Dirk", "Sheen", "Spectre's Cowl", "Steel Sigil", "The Brutalizer", "Tiamat", "Tunneler", "Vampiric Scepter", "Verdant Barrier", "Warden's Mail", "Winged Moonplate", "Zeal"],
+    "Gift": ["The Golden Spatula", "Ultra Hydra", "Void Immolation", "Wooglet's Witchcap"],
+    "Legendary": ["Abyssal Mask", "Actualizer", "Atma's Reckoning", "Axiom Arc", "Bandlepipes", "Banshee's Veil", "Bastionbreaker", "Black Cleaver", "Blackfire Torch", "Blade of the Ruined King", "Bloodletter's Curse", "Bloodthirster", "Chempunk Chainsword", "Cosmic Drive", "Cryptbloom", "Dawncore", "Dead Man's Plate", "Death's Dance", "Diadem of Songs", "Dusk and Dawn", "Echoes of Helia", "Eclipse", "Edge of Night", "Endless Hunger", "Essence Reaver", "Experimental Hexplate", "Fiendhunter Bolts", "Fimbulwinter", "Force of Nature", "Frozen Heart", "Guardian Angel", "Guinsoo's Rageblade", "Heartsteel", "Hexoptics C44", "Hextech Gunblade", "Hextech Rocketbelt", "Hollow Radiance", "Horizon Focus", "Hubris", "Hullbreaker", "Iceborn Gauntlet", "Immortal Shieldbow", "Imperial Mandate", "Infinity Edge", "Jak'Sho, The Protean", "Kaenic Rookern", "Knight's Vow", "Kraken Slayer", "Liandry's Torment", "Lich Bane", "Locket of the Iron Solari", "Lord Dominik's Regards", "Luden's Echo", "Malignance", "Maw of Malmortius", "Mercurial Scimitar", "Mikael's Blessing", "Moonstone Renewer", "Morellonomicon", "Mortal Reminder", "Muramana", "Nashor's Tooth", "Navori Flickerblade", "Overlord's Bloodmail", "Phantom Dancer", "Profance Hydra", "Protoplasm Harness", "Rabadon's Deathcap", "Randuin's Omen", "Rapid Firecannon", "Ravenous Hydra", "Redemption", "Riftmaker", "Rite of Ruin", "Rod of Ages", "Rod of Ages (Stacked)", "Runaan's Hurricane", "Rylai's Crystal Scepter", "Seraph's Embrace", "Serpent's Fang", "Serylda's Grudge", "Shadowflame", "Shurelya's Battlesong", "Spear of Shojin", "Spectral Cutlass", "Spirit Visage", "Staff of Flowing Water", "Statikk Shiv", "Sterak's Gage", "Stormrazor", "Stormsurge", "Stridebreaker", "Sundered Sky", "Sunfire Aegis", "Sword of Blossoming Dawn", "Terminus", "The Collector", "Thornmail", "Titanic Hydra", "Trinity Force", "Umbral Glaive", "Unending Despair", "Void Staff", "Voltaic Cyclosword", "Warmog's Armor", "Wit's End", "Youmuu's Ghostblade", "Yun Tal Wildarrows", "Zeke's Convergence", "Zhonya's Hourglass"],
+    "Starter": ["Doran's Blade", "Doran's Bow", "Doran's Helmet", "Doran's Ring", "Doran's Shield", "Guardian's Blade", "Guardian's Hammer", "Guardian's Horn", "Guardian's Orb"]
+  },
+  "group": ["SharedDatad31ed5d5"]
+}</script>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">filter_slider</span>(<span class="st">"name"</span>, <span class="st">"Gold Cost"</span>, sd, <span class="sc">~</span>(Gold.Cost))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="form-group crosstalk-input crosstalk-input-slider js-range-slider" id="name">
+<label class="control-label" for="name">Gold Cost</label>
+<input data-skin="shiny" data-type="double" data-min="0" data-max="3500" data-from="0" data-to="3500" data-step="1" data-grid="true" data-grid-num="10" data-grid-snap="false" data-prettify-separator="," data-keyboard="true" data-keyboard-step="0.0285714285714286" data-drag-interval="true" data-data-type="number">
+<script type="application/json" data-for="name">{
+  "values": [0, 0, 0, 0, 200, 250, 250, 300, 300, 300, 300, 350, 400, 400, 400, 400, 400, 450, 450, 450, 600, 600, 600, 700, 775, 800, 800, 800, 800, 800, 800, 800, 850, 850, 850, 875, 900, 900, 900, 900, 900, 900, 900, 900, 900, 950, 950, 950, 950, 1000, 1000, 1000, 1050, 1100, 1100, 1100, 1100, 1100, 1100, 1100, 1100, 1150, 1200, 1200, 1200, 1200, 1200, 1200, 1250, 1250, 1300, 1300, 1300, 1300, 1300, 1300, 1337, 1450, 1600, 1600, 1600, 2200, 2200, 2200, 2200, 2200, 2200, 2250, 2250, 2250, 2300, 2300, 2400, 2400, 2450, 2500, 2500, 2500, 2500, 2500, 2600, 2600, 2600, 2600, 2650, 2650, 2650, 2650, 2650, 2650, 2650, 2700, 2700, 2700, 2700, 2750, 2750, 2750, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2800, 2850, 2850, 2900, 2900, 2900, 2900, 2900, 2900, 2900, 2900, 2900, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3050, 3100, 3100, 3100, 3100, 3100, 3100, 3100, 3200, 3200, 3200, 3200, 3200, 3200, 3200, 3250, 3300, 3300, 3300, 3300, 3300, 3300, 3333, 3400, 3500, 3500],
+  "keys": ["The Golden Spatula", "Ultra Hydra", "Void Immolation", "Wooglet's Witchcap", "Faerie Charm", "Dagger", "Glowing Mote", "Cloth Armor", "Rejuvenation Bead", "Sapphire Crystal", "Boots", "Long Sword", "Amplifying Tome", "Null-Magic Mantle", "Ruby Crystal", "Doran's Bow", "Doran's Ring", "Doran's Blade", "Doran's Helmet", "Doran's Shield", "Cloak of Agility", "Forbidden Idol", "Scout's Slingshot", "Recurve Bow", "Rectrix", "Bramble Vest", "Chain Vest", "Crystalline Bracer", "Executioner's Calling", "Kindlegem", "Oblivion Orb", "Winged Moonplate", "Blasting Wand", "Fiendish Codex", "Negatron Cloak", "Pickaxe", "Ionian Boots of Lucidity", "Aether Wisp", "Bami's Cinder", "Bandleglass Mirror", "Fated Ashes", "Giant's Belt", "Glacial Buckler", "Sheen", "Vampiric Scepter", "Guardian's Blade", "Guardian's Hammer", "Guardian's Horn", "Guardian's Orb", "Boots of Swiftness", "Serrated Dirk", "Warden's Mail", "Caulfield's Warhammer", "Berserker's Greaves", "Gluttonous Greaves", "Gluttonous Greaves (Stacked)", "Sorcerer's Shoes", "Blighting Jewel", "Hextech Alternator", "Phage", "Steel Sigil", "Tunneler", "Needlessly Large Rod", "Plated Steelcaps", "Hearthbound Axe", "Lost Chapter", "Tiamat", "Zeal", "Mercury's Treads", "Spectre's Cowl", "B. F. Sword", "Catalyst of Aeons", "Haunting Guise", "Hexdrinker", "Noonquiver", "Quicksilver Sash", "The Brutalizer", "Last Whisper", "Lifeline", "Seeker's Armguard", "Verdant Barrier", "Atma's Reckoning", "Echoes of Helia", "Locket of the Iron Solari", "Moonstone Renewer", "Shurelya's Battlesong", "Zeke's Convergence", "Diadem of Songs", "Redemption", "Staff of Flowing Water", "Knight's Vow", "Mikael's Blessing", "Fimbulwinter", "Imperial Mandate", "Thornmail", "Dawncore", "Frozen Heart", "Rite of Ruin", "Serpent's Fang", "Sword of Blossoming Dawn", "Protoplasm Harness", "Rod of Ages", "Rod of Ages (Stacked)", "Rylai's Crystal Scepter", "Abyssal Mask", "Fiendhunter Bolts", "Hextech Rocketbelt", "Navori Flickerblade", "Phantom Dancer", "Rapid Firecannon", "Runaan's Hurricane", "Horizon Focus", "Malignance", "Randuin's Omen", "Spirit Visage", "Axiom Arc", "Bandlepipes", "Luden's Echo", "Actualizer", "Blackfire Torch", "Force of Nature", "Hexoptics C44", "Hollow Radiance", "Hubris", "Spectral Cutlass", "Stormsurge", "Sunfire Aegis", "Umbral Glaive", "Unending Despair", "Wit's End", "Youmuu's Ghostblade", "Morellonomicon", "Profance Hydra", "Bloodletter's Curse", "Dead Man's Plate", "Eclipse", "Iceborn Gauntlet", "Kaenic Rookern", "Lich Bane", "Muramana", "Nashor's Tooth", "Seraph's Embrace", "Banshee's Veil", "Bastionbreaker", "Black Cleaver", "Chempunk Chainsword", "Cosmic Drive", "Cryptbloom", "Edge of Night", "Experimental Hexplate", "Guinsoo's Rageblade", "Heartsteel", "Hextech Gunblade", "Hullbreaker", "Immortal Shieldbow", "Kraken Slayer", "Liandry's Torment", "Mortal Reminder", "Serylda's Grudge", "Statikk Shiv", "Terminus", "The Collector", "Void Staff", "Voltaic Cyclosword", "Yun Tal Wildarrows", "Essence Reaver", "Dusk and Dawn", "Endless Hunger", "Maw of Malmortius", "Riftmaker", "Spear of Shojin", "Sundered Sky", "Warmog's Armor", "Blade of the Ruined King", "Guardian Angel", "Jak'Sho, The Protean", "Mercurial Scimitar", "Shadowflame", "Sterak's Gage", "Stormrazor", "Zhonya's Hourglass", "Death's Dance", "Lord Dominik's Regards", "Overlord's Bloodmail", "Ravenous Hydra", "Stridebreaker", "Titanic Hydra", "Trinity Force", "Bloodthirster", "Infinity Edge", "Rabadon's Deathcap"],
+  "group": ["SharedDatad31ed5d5"]
+}</script>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">reactable</span>(sd, <span class="at">defaultPageSize =</span> <span class="dv">10</span>, <span class="at">searchable =</span> T, <span class="at">defaultColDef =</span> <span class="fu">colDef</span>(<span class="at">sortNALast =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-9f29b4dd18ab3ca4a90f" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-9f29b4dd18ab3ca4a90f">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Item.Name":["Amplifying Tome","B. F. Sword","Blasting Wand","Cloak of Agility","Cloth Armor","Dagger","Faerie Charm","Glowing Mote","Long Sword","Needlessly Large Rod","Null-Magic Mantle","Pickaxe","Rejuvenation Bead","Ruby Crystal","Sapphire Crystal","Berserker's Greaves","Boots","Boots of Swiftness","Gluttonous Greaves","Gluttonous Greaves (Stacked)","Ionian Boots of Lucidity","Mercury's Treads","Plated Steelcaps","Sorcerer's Shoes","Aether Wisp","Bami's Cinder","Bandleglass Mirror","Blighting Jewel","Bramble Vest","Catalyst of Aeons","Caulfield's Warhammer","Chain Vest","Crystalline Bracer","Executioner's Calling","Fated Ashes","Fiendish Codex","Forbidden Idol","Giant's Belt","Glacial Buckler","Haunting Guise","Hearthbound Axe","Hexdrinker","Hextech Alternator","Kindlegem","Last Whisper","Lifeline","Lost Chapter","Negatron Cloak","Noonquiver","Oblivion Orb","Phage","Quicksilver Sash","Rectrix","Recurve Bow","Scout's Slingshot","Seeker's Armguard","Serrated Dirk","Sheen","Spectre's Cowl","Steel Sigil","The Brutalizer","Tiamat","Tunneler","Vampiric Scepter","Verdant Barrier","Warden's Mail","Winged Moonplate","Zeal","The Golden Spatula","Ultra Hydra","Void Immolation","Wooglet's Witchcap","Abyssal Mask","Actualizer","Atma's Reckoning","Axiom Arc","Bandlepipes","Banshee's Veil","Bastionbreaker","Black Cleaver","Blackfire Torch","Blade of the Ruined King","Bloodletter's Curse","Bloodthirster","Chempunk Chainsword","Cosmic Drive","Cryptbloom","Dawncore","Dead Man's Plate","Death's Dance","Diadem of Songs","Dusk and Dawn","Echoes of Helia","Eclipse","Edge of Night","Endless Hunger","Essence Reaver","Experimental Hexplate","Fiendhunter Bolts","Fimbulwinter","Force of Nature","Frozen Heart","Guardian Angel","Guinsoo's Rageblade","Heartsteel","Hexoptics C44","Hextech Gunblade","Hextech Rocketbelt","Hollow Radiance","Horizon Focus","Hubris","Hullbreaker","Iceborn Gauntlet","Immortal Shieldbow","Imperial Mandate","Infinity Edge","Jak'Sho, The Protean","Kaenic Rookern","Knight's Vow","Kraken Slayer","Liandry's Torment","Lich Bane","Locket of the Iron Solari","Lord Dominik's Regards","Luden's Echo","Malignance","Maw of Malmortius","Mercurial Scimitar","Mikael's Blessing","Moonstone Renewer","Morellonomicon","Mortal Reminder","Muramana","Nashor's Tooth","Navori Flickerblade","Overlord's Bloodmail","Phantom Dancer","Profance Hydra","Protoplasm Harness","Rabadon's Deathcap","Randuin's Omen","Rapid Firecannon","Ravenous Hydra","Redemption","Riftmaker","Rite of Ruin","Rod of Ages","Rod of Ages (Stacked)","Runaan's Hurricane","Rylai's Crystal Scepter","Seraph's Embrace","Serpent's Fang","Serylda's Grudge","Shadowflame","Shurelya's Battlesong","Spear of Shojin","Spectral Cutlass","Spirit Visage","Staff of Flowing Water","Statikk Shiv","Sterak's Gage","Stormrazor","Stormsurge","Stridebreaker","Sundered Sky","Sunfire Aegis","Sword of Blossoming Dawn","Terminus","The Collector","Thornmail","Titanic Hydra","Trinity Force","Umbral Glaive","Unending Despair","Void Staff","Voltaic Cyclosword","Warmog's Armor","Wit's End","Youmuu's Ghostblade","Yun Tal Wildarrows","Zeke's Convergence","Zhonya's Hourglass","Doran's Blade","Doran's Bow","Doran's Helmet","Doran's Ring","Doran's Shield","Guardian's Blade","Guardian's Hammer","Guardian's Horn","Guardian's Orb"],"Type":["Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Basic","Boot","Boot","Boot","Boot","Boot","Boot","Boot","Boot","Boot","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Epic","Gift","Gift","Gift","Gift","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Legendary","Starter","Starter","Starter","Starter","Starter","Starter","Starter","Starter","Starter"],"Gold.Cost":[400,1300,850,600,300,250,200,250,350,1200,400,875,300,400,300,1100,300,1000,1100,1100,900,1250,1200,1100,900,900,900,1100,800,1300,1050,800,800,800,900,850,600,900,900,1300,1200,1300,1100,800,1450,1600,1200,850,1300,800,1100,1300,775,700,600,1600,1000,900,1250,1100,1337,1200,1150,900,1600,1000,800,1200,0,0,0,0,2650,2800,2200,2750,2750,3000,3000,3000,2800,3200,2900,3400,3000,3000,3000,2500,2900,3300,2250,3100,2200,2900,3000,3100,3050,3000,2650,2400,2800,2500,3200,3000,3000,2800,3000,2650,2800,2700,2800,3000,2900,3000,2400,3500,3200,2900,2300,3000,3000,2900,2200,3300,2750,2700,3100,3200,2300,2200,2850,3000,2900,2900,2650,3300,2650,2850,2600,3500,2700,2650,3300,2250,3100,2500,2600,2600,2650,2600,2900,2500,3000,3200,2200,3100,2800,2700,2250,3000,3200,3200,2800,3300,3100,2800,2500,3000,3000,2450,3300,3333,2800,2800,3000,3000,3100,2800,2800,3000,2200,3250,450,400,450,400,450,950,950,950,950],"Passive":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,1,0,0,0,1,1,0,0,0,0,1,0,1,1,0,0,1,1,0,0,1,1,1,0,1,1,1,0,1,0,0,0,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,1,1,0,0,1,0],"Health":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",150,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",150,"NA","NA","NA",300,"NA","NA",200,"NA","NA","NA","NA",350,"NA",200,"NA","NA","NA",200,"NA","NA","NA","NA","NA","NA",200,"NA","NA","NA","NA","NA","NA","NA",200,"NA","NA","NA",250,"NA","NA","NA",200,"NA",350,1000,1000,"NA",200,"NA",700,"NA",200,"NA","NA",400,"NA","NA",400,"NA",450,350,"NA","NA",350,"NA",200,300,200,"NA",250,"NA","NA",450,"NA",550,400,"NA","NA","NA",900,"NA","NA",350,400,"NA","NA",500,300,"NA","NA","NA",350,400,200,"NA",300,"NA",200,"NA","NA","NA","NA","NA",250,200,350,"NA","NA","NA","NA",550,"NA","NA",600,"NA",350,"NA","NA","NA",350,"NA",250,350,"NA",400,"NA","NA","NA","NA","NA",450,"NA",400,"NA","NA",400,"NA","NA",450,400,350,200,"NA","NA",150,600,333,"NA",400,"NA","NA",1000,"NA","NA","NA",300,"NA",80,"NA",150,90,110,150,150,150,150],"Armor":["NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA",30,"NA","NA",40,"NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA",30,"NA","NA","NA","NA","NA",40,"NA","NA",40,"NA",100,50,"NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",55,50,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",75,45,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",45,"NA",40,"NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",75,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",50,"NA","NA","NA",75,"NA","NA","NA",50,"NA","NA","NA","NA","NA","NA",25,50,"NA","NA",8,"NA","NA","NA","NA","NA","NA"],"Magic.Resistance":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA",45,"NA","NA","NA",30,"NA","NA","NA","NA","NA","NA",35,"NA","NA","NA","NA","NA",25,"NA","NA","NA",40,"NA",80,"NA",45,"NA","NA","NA",20,40,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",55,"NA","NA","NA","NA","NA","NA","NA",40,"NA","NA","NA","NA","NA","NA","NA",45,80,"NA","NA","NA","NA",30,"NA","NA","NA",40,35,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",50,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",45,"NA","NA",25,"NA","NA","NA",8,"NA","NA","NA","NA","NA","NA"],"Attack.Damage":["NA",40,"NA","NA","NA","NA","NA","NA",10,"NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA",15,"NA","NA","NA","NA","NA","NA",20,25,"NA","NA",20,25,"NA","NA",15,"NA",15,"NA",15,"NA","NA","NA",20,"NA","NA",15,25,25,15,15,"NA","NA","NA","NA",90,200,"NA","NA","NA","NA","NA",55,"NA","NA",55,45,"NA",40,"NA",80,45,"NA","NA","NA","NA",60,"NA","NA","NA",60,50,65,50,40,"NA","NA","NA","NA",55,30,"NA",55,40,"NA","NA","NA",55,40,50,55,"NA",75,"NA","NA","NA",45,"NA","NA","NA",35,"NA","NA",60,50,"NA","NA","NA",35,35,"NA","NA",30,"NA",55,"NA","NA","NA","NA",65,"NA","NA","NA","NA","NA","NA","NA","NA",55,45,"NA","NA",45,50,"NA","NA",45,"NA",50,"NA",40,40,"NA","NA",30,50,"NA",40,36,60,"NA","NA",55,"NA","NA",55,50,"NA","NA",10,7,"NA","NA","NA",30,25,"NA","NA"],"Attack.Speed":["NA","NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,60,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA",20,45,"NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",40,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",50,40,"NA",65,"NA","NA","NA","NA",35,"NA","NA","NA","NA","NA","NA",40,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA",25,"NA",25,"NA","NA","NA",35,"NA","NA","NA",30,"NA","NA","NA","NA","NA",50,"NA",45,"NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA"],"Critical.Strike.Chance":["NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,25,"NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA",25,"NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA",25,"NA",25,"NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA",25,"NA","NA",25,"NA",25,"NA","NA","NA","NA",25,"NA","NA","NA",25,"NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Ability.Power":[20,"NA",45,"NA","NA","NA","NA","NA","NA",65,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA",20,25,"NA","NA","NA","NA","NA","NA",30,25,"NA","NA","NA",30,"NA","NA",45,"NA","NA","NA",40,"NA","NA",25,"NA","NA","NA","NA","NA",40,"NA","NA","NA","NA","NA","NA","NA","NA",40,"NA","NA","NA",125,"NA","NA",300,"NA",90,"NA","NA","NA",150,"NA","NA",80,"NA",65,"NA","NA",70,75,45,"NA","NA","NA",60,35,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA",80,60,"NA",75,"NA","NA","NA","NA",60,"NA","NA","NA","NA","NA",60,100,"NA","NA",100,90,"NA","NA","NA",25,75,"NA","NA",80,"NA","NA","NA","NA","NA",130,"NA","NA","NA",30,70,50,45,75,"NA",65,70,"NA","NA",110,50,"NA","NA","NA",35,45,"NA","NA",90,"NA","NA","NA",45,"NA","NA","NA","NA","NA","NA","NA",95,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",18,"NA","NA","NA","NA",50],"Ability.Haste":["NA","NA","NA","NA","NA","NA","NA",5,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA","NA",5,10,"NA","NA","NA",10,"NA","NA","NA","NA",10,"NA","NA",10,"NA","NA","NA","NA",10,"NA","NA",10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA",10,"NA","NA","NA","NA","NA","NA","NA",20,25,25,20,15,10,"NA",20,15,"NA",15,20,20,"NA",15,"NA",15,25,20,"NA","NA",15,"NA",20,20,15,"NA","NA",20,"NA","NA",15,"NA",20,"NA","NA","NA","NA","NA",10,10,25,10,"NA",15,"NA",15,"NA","NA","NA",10,"NA","NA",10,10,"NA",10,15,15,"NA",15,20,15,"NA",15,15,"NA","NA","NA",10,20,"NA","NA","NA",15,15,15,15,"NA","NA","NA","NA",25,"NA",15,"NA",15,25,"NA",10,10,"NA","NA","NA","NA","NA",10,10,15,"NA","NA","NA","NA",15,15,15,"NA",10,"NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA",15,"NA","NA","NA"],"Mana":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",300,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",375,"NA","NA","NA","NA","NA","NA","NA","NA",300,"NA","NA","NA","NA","NA","NA","NA",300,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",350,"NA","NA","NA","NA",300,"NA","NA","NA","NA","NA","NA",600,"NA","NA","NA","NA","NA","NA","NA","NA","NA",1000,"NA","NA","NA","NA","NA","NA","NA","NA",1000,"NA",400,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",600,600,"NA","NA","NA","NA","NA","NA",1000,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",500,800,"NA","NA",1000,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Heal.and.Shield.Power":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",8,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",16,"NA","NA",8,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",12,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA","NA",12,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Mana.Regen":["NA","NA","NA","NA","NA","NA",50,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA",50,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",200,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA",100,"NA",125,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",150,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,125,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",125,"NA","NA","NA",125,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Lethality":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",5,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA",5,"NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA",18,"NA","NA",18,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",18,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",18,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA",18,"NA","NA",10,"NA","NA",18,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Critical.Strike.Damage":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Armor.Pen":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",18,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",35,"NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",35,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Magic.Pen":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",13,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",40,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Magic.Pen.Flat":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",12,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Life.Steal":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",7,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",12,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",5,"NA","NA"],"Omnivamp":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",5,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",2.5,1.5,"NA","NA","NA","NA","NA","NA","NA"],"Slow.Resist":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",25,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Ult.Haste":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",15,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Health.Regen":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA",200,"NA",200,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA",100,100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",100,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Health.Regen.Flat":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA",20,15],"Tenacity":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",30,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",20,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"Movement.Speed":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,4,10,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA",4,"NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA",4,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA","NA",4,"NA",6,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA",10,"NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA",5,"NA","NA","NA","NA","NA",4,"NA",4,"NA","NA",4,"NA","NA",6,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",4,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"MS.Flat":["NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA",45,25,55,45,45,45,45,45,45,"NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA","NA"],"TAGS":["AP","AD","AP","CRIT","AR","AS","MP5","AH","AD","AP","MR","AD","","HP","MANA","AS","","","","","AH","MR","AR","","AP","HP AH","AP AH MP5","AP","AR","HP MANA","AD AH","AR","HP","AD","AP","AP AH","H&SP MP5","HP","AR AH MANA","HP AP","AD AS","MR AD","AP","HP AH","AD","AD LETH","AP AH MANA","MR","AD CRIT","AP","HP AD","MR","AD","AS","AS","AR AP","AD LETH","AH","HP MR","AR AD","AD AH LETH","AD","HP AD","AD","MR AP","AR","HP","AS CRIT","HP AR MR AD AS CRIT AP AH MANA MP5","HP AD AH LETH","HP AR MR AH","AR AP AH","HP MR AH","AP AH MANA","HP CRIT","AD AH LETH","HP AR MR AH","MR AP","AD AH LETH","HP AD AH","AP AH MANA","AD AS","HP AP AH","AD","HP AD AH","HP AP AH","AP AH","AP H&SP MP5","HP AR","AR AD AH","HP MANA H&SP MP5","HP AS AP AH","HP AP AH MP5","AD AH","HP AD LETH","AD","AD CRIT AH","HP AD AS","AS CRIT","HP AH MANA","HP MR","AR AH MANA","AR AD","AD AS AP","HP","AD CRIT","AD AP","HP AP AH","HP MR AH","AP AH","AD AH LETH","HP AD","HP AD AH","AD CRIT","AP AH MP5","AD CRIT","HP AR MR","HP MR","HP AR AH","AD AS","HP AP","AP AH","HP AR MR AH","AD CRIT","AP AH MANA","AP AH MANA","MR AD AH","MR AD","HP AH H&SP MP5","HP AP AH MP5","HP AP AH","AD CRIT","AD AH MANA","AS AP AH","AS CRIT","HP AD","AS CRIT","AD AH LETH","HP AH","AP","HP AR","AS CRIT","AD AH","AP AH H&SP MP5","HP AP AH","CRIT AP AH","HP AP MANA","HP AP MANA","AS CRIT","HP AP","AP AH MANA","AD LETH","AD AH","AP","AP AH MP5","HP AD AH","AD LETH","HP MR AH","AP AH H&SP MP5","AD AS AP","HP","AD AS CRIT","AP","HP AD AS","HP AD AH","HP AR AH","HP AP AH H&SP","AD AS","AD CRIT LETH","HP AR","HP AD","HP AD AS AH","AD AH LETH","HP AR AH","AP","AD AH LETH","HP","MR AS","AD LETH","AD AS CRIT","HP AR MR AH","AR","HP AD","AD AS","HP AR MR","HP AP","HP","HP AD AH","HP AD","HP","HP AP"]},"columns":[{"id":"Item.Name","name":"Item.Name","type":"character","sortNALast":true},{"id":"Type","name":"Type","type":"character","sortNALast":true},{"id":"Gold.Cost","name":"Gold.Cost","type":"numeric","sortNALast":true},{"id":"Passive","name":"Passive","type":"numeric","sortNALast":true},{"id":"Health","name":"Health","type":"numeric","sortNALast":true},{"id":"Armor","name":"Armor","type":"numeric","sortNALast":true},{"id":"Magic.Resistance","name":"Magic.Resistance","type":"numeric","sortNALast":true},{"id":"Attack.Damage","name":"Attack.Damage","type":"numeric","sortNALast":true},{"id":"Attack.Speed","name":"Attack.Speed","type":"numeric","sortNALast":true},{"id":"Critical.Strike.Chance","name":"Critical.Strike.Chance","type":"numeric","sortNALast":true},{"id":"Ability.Power","name":"Ability.Power","type":"numeric","sortNALast":true},{"id":"Ability.Haste","name":"Ability.Haste","type":"numeric","sortNALast":true},{"id":"Mana","name":"Mana","type":"numeric","sortNALast":true},{"id":"Heal.and.Shield.Power","name":"Heal.and.Shield.Power","type":"numeric","sortNALast":true},{"id":"Mana.Regen","name":"Mana.Regen","type":"numeric","sortNALast":true},{"id":"Lethality","name":"Lethality","type":"numeric","sortNALast":true},{"id":"Critical.Strike.Damage","name":"Critical.Strike.Damage","type":"numeric","sortNALast":true},{"id":"Armor.Pen","name":"Armor.Pen","type":"numeric","sortNALast":true},{"id":"Magic.Pen","name":"Magic.Pen","type":"numeric","sortNALast":true},{"id":"Magic.Pen.Flat","name":"Magic.Pen.Flat","type":"numeric","sortNALast":true},{"id":"Life.Steal","name":"Life.Steal","type":"numeric","sortNALast":true},{"id":"Omnivamp","name":"Omnivamp","type":"numeric","sortNALast":true},{"id":"Slow.Resist","name":"Slow.Resist","type":"numeric","sortNALast":true},{"id":"Ult.Haste","name":"Ult.Haste","type":"numeric","sortNALast":true},{"id":"Health.Regen","name":"Health.Regen","type":"numeric","sortNALast":true},{"id":"Health.Regen.Flat","name":"Health.Regen.Flat","type":"numeric","sortNALast":true},{"id":"Tenacity","name":"Tenacity","type":"numeric","sortNALast":true},{"id":"Movement.Speed","name":"Movement.Speed","type":"numeric","sortNALast":true},{"id":"MS.Flat","name":"MS.Flat","type":"numeric","sortNALast":true},{"id":"TAGS","name":"TAGS","type":"character","sortNALast":true}],"searchable":true,"defaultPageSize":10,"crosstalkKey":["Amplifying Tome","B. F. Sword","Blasting Wand","Cloak of Agility","Cloth Armor","Dagger","Faerie Charm","Glowing Mote","Long Sword","Needlessly Large Rod","Null-Magic Mantle","Pickaxe","Rejuvenation Bead","Ruby Crystal","Sapphire Crystal","Berserker's Greaves","Boots","Boots of Swiftness","Gluttonous Greaves","Gluttonous Greaves (Stacked)","Ionian Boots of Lucidity","Mercury's Treads","Plated Steelcaps","Sorcerer's Shoes","Aether Wisp","Bami's Cinder","Bandleglass Mirror","Blighting Jewel","Bramble Vest","Catalyst of Aeons","Caulfield's Warhammer","Chain Vest","Crystalline Bracer","Executioner's Calling","Fated Ashes","Fiendish Codex","Forbidden Idol","Giant's Belt","Glacial Buckler","Haunting Guise","Hearthbound Axe","Hexdrinker","Hextech Alternator","Kindlegem","Last Whisper","Lifeline","Lost Chapter","Negatron Cloak","Noonquiver","Oblivion Orb","Phage","Quicksilver Sash","Rectrix","Recurve Bow","Scout's Slingshot","Seeker's Armguard","Serrated Dirk","Sheen","Spectre's Cowl","Steel Sigil","The Brutalizer","Tiamat","Tunneler","Vampiric Scepter","Verdant Barrier","Warden's Mail","Winged Moonplate","Zeal","The Golden Spatula","Ultra Hydra","Void Immolation","Wooglet's Witchcap","Abyssal Mask","Actualizer","Atma's Reckoning","Axiom Arc","Bandlepipes","Banshee's Veil","Bastionbreaker","Black Cleaver","Blackfire Torch","Blade of the Ruined King","Bloodletter's Curse","Bloodthirster","Chempunk Chainsword","Cosmic Drive","Cryptbloom","Dawncore","Dead Man's Plate","Death's Dance","Diadem of Songs","Dusk and Dawn","Echoes of Helia","Eclipse","Edge of Night","Endless Hunger","Essence Reaver","Experimental Hexplate","Fiendhunter Bolts","Fimbulwinter","Force of Nature","Frozen Heart","Guardian Angel","Guinsoo's Rageblade","Heartsteel","Hexoptics C44","Hextech Gunblade","Hextech Rocketbelt","Hollow Radiance","Horizon Focus","Hubris","Hullbreaker","Iceborn Gauntlet","Immortal Shieldbow","Imperial Mandate","Infinity Edge","Jak'Sho, The Protean","Kaenic Rookern","Knight's Vow","Kraken Slayer","Liandry's Torment","Lich Bane","Locket of the Iron Solari","Lord Dominik's Regards","Luden's Echo","Malignance","Maw of Malmortius","Mercurial Scimitar","Mikael's Blessing","Moonstone Renewer","Morellonomicon","Mortal Reminder","Muramana","Nashor's Tooth","Navori Flickerblade","Overlord's Bloodmail","Phantom Dancer","Profance Hydra","Protoplasm Harness","Rabadon's Deathcap","Randuin's Omen","Rapid Firecannon","Ravenous Hydra","Redemption","Riftmaker","Rite of Ruin","Rod of Ages","Rod of Ages (Stacked)","Runaan's Hurricane","Rylai's Crystal Scepter","Seraph's Embrace","Serpent's Fang","Serylda's Grudge","Shadowflame","Shurelya's Battlesong","Spear of Shojin","Spectral Cutlass","Spirit Visage","Staff of Flowing Water","Statikk Shiv","Sterak's Gage","Stormrazor","Stormsurge","Stridebreaker","Sundered Sky","Sunfire Aegis","Sword of Blossoming Dawn","Terminus","The Collector","Thornmail","Titanic Hydra","Trinity Force","Umbral Glaive","Unending Despair","Void Staff","Voltaic Cyclosword","Warmog's Armor","Wit's End","Youmuu's Ghostblade","Yun Tal Wildarrows","Zeke's Convergence","Zhonya's Hourglass","Doran's Blade","Doran's Bow","Doran's Helmet","Doran's Ring","Doran's Shield","Guardian's Blade","Guardian's Hammer","Guardian's Horn","Guardian's Orb"],"crosstalkGroup":"SharedDatad31ed5d5","dataKey":"8fa7240ef7ebcad9e8277b986571feaa"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>Note that item “Type”, in general, denotes an item’s complexity. Basic type items only have one stat and no passives, while Legendary items usually have at least 3 stats and commonly have passives. We will be removing Gift Type items from our tests, as they do not have a gold cost, but rather a non-quantifiable objective to complete.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>df_ad<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Attack.Damage <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Attack.Damage)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>df_armor<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Armor <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Armor)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>df_mr<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Magic.Resistance <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Magic.Resistance)</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>df_hp<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Health <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>) <span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Health)</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>df_as<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Attack.Speed <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>)<span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Attack.Speed)</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>df_ap<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Ability.Power <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>)<span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Ability.Power)</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>df_ah<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Ability.Haste <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>)<span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Ability.Haste )</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>df_leth<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Lethality <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>)<span class="sc">|&gt;</span> <span class="fu">select</span>(Gold.Cost, Lethality)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="correlations" class="level1">
+<h1>Correlations</h1>
+<p>By plotting various stats of an item against said item’s gold cost, and then determining the correlations, we can determine the relative gold cost of one stat vs another. Below are the correlations of some of the most commonly occuring stats.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(<span class="fu">plot_ly</span>(df_hp, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Health, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ),</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_armor, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Armor, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-670b485a293eefdd9701" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-670b485a293eefdd9701">{"x":{"visdat":{"6a3830c769eb":["function () ","plotlyVisDat"]},"cur_data":"6a3830c769eb","attrs":{"6a3830c769eb":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Health"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[400,900,1300,800,900,1300,800,1100,1250,1150,800,2650,2200,2750,3000,2900,3000,3000,2900,2250,3100,2200,3000,3000,2400,2800,3000,2650,2800,3000,2900,3200,2900,2300,3000,2200,2300,2200,2850,3300,2600,2700,3100,2600,2600,2600,3100,2700,3200,3300,3100,2800,2500,2450,3300,3333,2800,3100,2200,450,450,400,450,950,950,950,950],"x":[150,150,300,200,350,200,200,200,200,250,200,200,700,200,400,400,450,350,350,200,300,200,250,450,550,400,900,350,400,500,300,350,400,200,300,200,250,200,350,550,600,350,350,250,350,400,450,400,400,450,400,350,200,150,600,333,400,1000,300,80,150,90,110,150,150,150,150],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-f34469b72733d1551ef6" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-f34469b72733d1551ef6">{"x":{"visdat":{"6a3842643ffa":["function () ","plotlyVisDat"]},"cur_data":"6a3842643ffa","attrs":{"6a3842643ffa":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Armor"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[300,1200,800,800,900,1600,1100,1000,2750,2900,3300,2500,3200,3200,2300,2200,2700,2800,2450,2800,2200,3250,450],"x":[15,25,30,40,25,25,30,40,20,55,50,75,45,45,40,30,75,50,75,50,25,50,8],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_hp)[<span class="dv">1</span>,<span class="dv">2</span>] ,</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_armor)[<span class="dv">1</span>,<span class="dv">2</span>]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">0.612073828004824</div>
+<div class="col-xs-6">0.618824736237804</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(<span class="fu">plot_ly</span>(df_mr, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Magic.Resistance, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ),</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_ad, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Attack.Damage, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-e815d3790c7722f74e6e" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-e815d3790c7722f74e6e">{"x":{"visdat":{"6a383a241b13":["function () ","plotlyVisDat"]},"cur_data":"6a383a241b13","attrs":{"6a383a241b13":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Magic.Resistance"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[400,1250,1300,850,1300,1250,1600,2650,2750,3000,2800,2800,3200,2900,2200,3100,3200,2700,2800,2200,450],"x":[20,20,25,45,30,35,25,45,20,40,55,40,45,80,30,40,35,50,45,25,8],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-a5bb02effed456e18d80" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-a5bb02effed456e18d80">{"x":{"visdat":{"6a385174c75":["function () ","plotlyVisDat"]},"cur_data":"6a385174c75","attrs":{"6a385174c75":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Attack.Damage"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[1300,350,875,1050,800,1200,1300,1450,1600,1300,1100,775,1000,1100,1337,1200,1150,900,2750,3000,3000,3200,3400,3000,3300,2900,3000,3100,3050,3000,3200,3000,2800,3000,2800,3000,2900,3000,3500,3000,3300,3100,3200,3000,2900,3300,2850,3300,2500,3000,3100,2800,3000,3200,3300,3100,3000,3000,3300,3333,2800,3000,2800,3000,450,400,950,950],"x":[40,10,25,20,15,20,25,20,25,15,15,15,20,15,25,25,15,15,55,55,45,40,80,45,60,60,50,65,50,40,55,30,55,40,55,40,50,55,75,45,35,60,50,35,35,30,55,65,55,45,45,50,45,50,40,40,30,50,40,36,60,55,55,50,10,7,30,25],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_mr)[<span class="dv">1</span>,<span class="dv">2</span>] ,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_ad)[<span class="dv">1</span>,<span class="dv">2</span>]</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">0.585058887138325</div>
+<div class="col-xs-6">0.81672252638969</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(<span class="fu">plot_ly</span>(df_as, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Attack.Speed, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ),</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_ap, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Ability.Power, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-2bb1b1623b45742d151b" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-2bb1b1623b45742d151b">{"x":{"visdat":{"6a3843f51b19":["function () ","plotlyVisDat"]},"cur_data":"6a3843f51b19","attrs":{"6a3843f51b19":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Attack.Speed"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[250,1100,1200,700,600,1200,3200,3100,3000,2650,3000,3000,2900,2650,2650,2650,2650,3000,3200,3300,3000,3333,2800,3000,400],"x":[10,30,20,15,20,15,25,20,20,45,25,40,50,40,65,35,40,30,25,25,35,30,50,45,15],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-c20050ccca4f8796620f" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-c20050ccca4f8796620f">{"x":{"visdat":{"6a3837326f0a":["function () ","plotlyVisDat"]},"cur_data":"6a3837326f0a","attrs":{"6a3837326f0a":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Ability.Power"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[400,850,1200,900,900,1100,900,850,1300,1100,1200,800,1600,1600,2800,3000,2800,2900,3000,3000,2500,3100,2200,3000,3000,2650,2700,2400,3000,2900,2750,2700,2200,2850,2900,3500,2250,3100,2500,2600,2600,2600,2900,3200,2200,2250,3000,2800,2500,3000,400,950],"x":[20,45,65,30,20,25,30,25,30,45,40,25,40,40,90,150,80,65,70,75,45,60,35,30,80,60,75,60,60,100,100,90,25,75,80,130,30,70,50,45,75,65,70,110,50,35,45,90,45,95,18,50],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_as)[<span class="dv">1</span>,<span class="dv">2</span>] ,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_ap)[<span class="dv">1</span>,<span class="dv">2</span>]</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">0.519472938945967</div>
+<div class="col-xs-6">0.703955442434445</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_ah, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Ability.Haste, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ),</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_leth, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Lethality, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span> ))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-368aeadc6d9a68eafbc7" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-368aeadc6d9a68eafbc7">{"x":{"visdat":{"6a38110944a5":["function () ","plotlyVisDat"]},"cur_data":"6a38110944a5","attrs":{"6a38110944a5":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Ability.Haste"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[250,900,900,900,1050,850,900,800,1200,900,1337,2650,2800,2750,2750,3000,3000,2800,2900,3000,3000,3000,3300,3100,2200,2900,3050,2400,2500,2650,2800,2700,2800,2900,2400,2300,2900,2200,2750,2700,3100,2300,2200,2850,2900,2900,2850,2600,3300,2250,3100,2500,2900,3000,2200,3100,2700,2250,3100,2800,2500,3333,2800,2800,3000,2200,950],"x":[5,10,5,10,10,10,10,10,10,10,10,15,10,20,15,15,20,20,15,15,25,20,15,20,20,15,20,15,20,10,10,25,10,15,15,10,10,10,10,15,15,15,20,15,15,15,10,20,15,15,15,15,25,15,15,25,10,10,10,10,15,15,15,15,10,10,15],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<div class="col-xs-6">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-7f002ab396e679544141" style="width:100%;height:400px;"></div>
+<script type="application/json" data-for="htmlwidget-7f002ab396e679544141">{"x":{"visdat":{"6a383a784ebc":["function () ","plotlyVisDat"]},"cur_data":"6a383a784ebc","attrs":{"6a383a784ebc":{"y":{},"x":{},"mode":"markers","alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Lethality"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":false},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[1600,1000,1337,2750,3000,3000,2800,2850,2500,2800,3000,2800,3000,2800],"x":[5,10,5,18,18,15,18,18,15,15,10,18,10,18],"mode":"markers","type":"scatter","marker":{"color":"rgba(31,119,180,1)","line":{"color":"rgba(31,119,180,1)"}},"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</div>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bscols</span>(</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_ah)[<span class="dv">1</span>,<span class="dv">2</span>] ,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(df_leth)[<span class="dv">1</span>,<span class="dv">2</span>]</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="container-fluid crosstalk-bscols">
+<div class="row">
+<div class="col-xs-6">0.500209440999677</div>
+<div class="col-xs-6">0.68658564379462</div>
+</div>
+</div>
+</div>
+</div>
+<p>Here we find some interesting results. First, see that every correlation is positive. This is unsurprising, as a negative correlation would suggest that an item actually gets cheaper the more of that stat it has. We are also able to compare stats relative to each other. For example, Attack Damage has a notably higher correlation than the rest, suggesting that it is one of the most important factors in determining the gold cost of an item. On the other hand, Ability Haste has a correlation of only about .5, meaning it is not a great predictor of cost. If we zoom in to the Attack Damage graph, we can see some other patterns.</p>
+</section>
+<section id="attack-damage" class="level1">
+<h1>Attack Damage</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df_ad<span class="ot">=</span> df <span class="sc">|&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(Attack.Damage <span class="sc">&gt;</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Gift"</span>) </span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ly</span>(df_ad, <span class="at">y=</span> <span class="sc">~</span>Gold.Cost, <span class="at">x=</span><span class="sc">~</span>Attack.Damage, <span class="at">type =</span> <span class="st">"scatter"</span>, <span class="at">mode =</span> <span class="st">'markers'</span>, <span class="at">color =</span> <span class="sc">~</span>Type )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-16bc950337416c19f923" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-16bc950337416c19f923">{"x":{"visdat":{"6a384571825":["function () ","plotlyVisDat"]},"cur_data":"6a384571825","attrs":{"6a384571825":{"y":{},"x":{},"mode":"markers","color":{},"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"type":"scatter"}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"xaxis":{"domain":[0,1],"automargin":true,"title":"Attack.Damage"},"yaxis":{"domain":[0,1],"automargin":true,"title":"Gold.Cost"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"y":[1300,350,875],"x":[40,10,25],"mode":"markers","type":"scatter","name":"Basic","marker":{"color":"rgba(102,194,165,1)","line":{"color":"rgba(102,194,165,1)"}},"textfont":{"color":"rgba(102,194,165,1)"},"error_y":{"color":"rgba(102,194,165,1)"},"error_x":{"color":"rgba(102,194,165,1)"},"line":{"color":"rgba(102,194,165,1)"},"xaxis":"x","yaxis":"y","frame":null},{"y":[1050,800,1200,1300,1450,1600,1300,1100,775,1000,1100,1337,1200,1150,900],"x":[20,15,20,25,20,25,15,15,15,20,15,25,25,15,15],"mode":"markers","type":"scatter","name":"Epic","marker":{"color":"rgba(252,141,98,1)","line":{"color":"rgba(252,141,98,1)"}},"textfont":{"color":"rgba(252,141,98,1)"},"error_y":{"color":"rgba(252,141,98,1)"},"error_x":{"color":"rgba(252,141,98,1)"},"line":{"color":"rgba(252,141,98,1)"},"xaxis":"x","yaxis":"y","frame":null},{"y":[2750,3000,3000,3200,3400,3000,3300,2900,3000,3100,3050,3000,3200,3000,2800,3000,2800,3000,2900,3000,3500,3000,3300,3100,3200,3000,2900,3300,2850,3300,2500,3000,3100,2800,3000,3200,3300,3100,3000,3000,3300,3333,2800,3000,2800,3000],"x":[55,55,45,40,80,45,60,60,50,65,50,40,55,30,55,40,55,40,50,55,75,45,35,60,50,35,35,30,55,65,55,45,45,50,45,50,40,40,30,50,40,36,60,55,55,50],"mode":"markers","type":"scatter","name":"Legendary","marker":{"color":"rgba(141,160,203,1)","line":{"color":"rgba(141,160,203,1)"}},"textfont":{"color":"rgba(141,160,203,1)"},"error_y":{"color":"rgba(141,160,203,1)"},"error_x":{"color":"rgba(141,160,203,1)"},"line":{"color":"rgba(141,160,203,1)"},"xaxis":"x","yaxis":"y","frame":null},{"y":[450,400,950,950],"x":[10,7,30,25],"mode":"markers","type":"scatter","name":"Starter","marker":{"color":"rgba(231,138,195,1)","line":{"color":"rgba(231,138,195,1)"}},"textfont":{"color":"rgba(231,138,195,1)"},"error_y":{"color":"rgba(231,138,195,1)"},"error_x":{"color":"rgba(231,138,195,1)"},"line":{"color":"rgba(231,138,195,1)"},"xaxis":"x","yaxis":"y","frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<p>We can see some clear clusters appearing here. All of the epic items are grouped very near to each other. Also, the legendary items have a much wider variance of AD compared to their gold cost.</p>
+</section>
+<section id="regression" class="level1">
+<h1>Regression</h1>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>df2<span class="ot">=</span>df</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">191</span>) {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">30</span>) {</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (<span class="fu">is.na</span>(df[j,i]) <span class="sc">==</span> T  ) {</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>      df[j,i] <span class="ot">=</span> <span class="dv">0</span></span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<p>While our correlation method is useful for comparing our stats to each other, it is insufficient in predicting the cost of a hypothetical item with given stats. To do this, we instead use linear regression. Let us first try to use every item available to use.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>model_all<span class="ot">&lt;-</span><span class="fu">lm</span>(Gold.Cost<span class="sc">~</span> .<span class="sc">-</span>Item.Name <span class="sc">-</span>Type <span class="sc">-</span>TAGS, <span class="at">data=</span> df)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_all)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Gold.Cost ~ . - Item.Name - Type - TAGS, data = df)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-2483.6  -272.1   106.3   372.2  2151.0 
+
+Coefficients:
+                        Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)             723.4880   111.3801   6.496 9.45e-10 ***
+Passive                1229.0650   140.9188   8.722 2.93e-15 ***
+Health                    0.8458     0.3161   2.676  0.00821 ** 
+Armor                    -2.9668     3.3681  -0.881  0.37969    
+Magic.Resistance          2.5533     4.4877   0.569  0.57016    
+Attack.Damage             9.8241     3.4285   2.865  0.00471 ** 
+Attack.Speed              7.8323     5.3881   1.454  0.14796    
+Critical.Strike.Chance   11.4102     8.7790   1.300  0.19552    
+Ability.Power             1.7240     1.7189   1.003  0.31736    
+Ability.Haste             8.1066     8.0168   1.011  0.31341    
+Mana                      0.2647     0.2966   0.892  0.37344    
+Heal.and.Shield.Power    29.5283    28.7480   1.027  0.30587    
+Mana.Regen               -2.4298     2.2170  -1.096  0.27470    
+Lethality                -7.4879    16.2645  -0.460  0.64585    
+Critical.Strike.Damage   58.4815    25.5894   2.285  0.02357 *  
+Armor.Pen                17.4645    12.5178   1.395  0.16485    
+Magic.Pen                41.7849    14.1269   2.958  0.00356 ** 
+Magic.Pen.Flat           44.5445    31.0077   1.437  0.15275    
+Life.Steal               46.1895    31.4642   1.468  0.14402    
+Omnivamp               -163.4453    38.0155  -4.299 2.93e-05 ***
+Slow.Resist              18.1919    26.5090   0.686  0.49352    
+Ult.Haste                 5.6390    18.4561   0.306  0.76035    
+Health.Regen             -4.7072     2.3919  -1.968  0.05076 .  
+Health.Regen.Flat       -44.8816    28.1802  -1.593  0.11316    
+Tenacity                 30.8234    16.3493   1.885  0.06116 .  
+Movement.Speed           43.1886    38.8082   1.113  0.26739    
+MS.Flat                   0.7835     6.6099   0.119  0.90579    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 700.3 on 164 degrees of freedom
+Multiple R-squared:  0.6164,    Adjusted R-squared:  0.5555 
+F-statistic: 10.13 on 26 and 164 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>This model immediately has some clear issues. Many stats have huge p-values, implying they are not statistically significant predictors for gold cost. This may be the case for a handful of stats, but not so many as this model would imply. Another issue is the presence of many negative coefficients. As discussed earlier, a negative relationship between a stat and cost makes no sense in reality. Finally, it has an adjusted R^2 of only .56, meaning it captures just over half of the total variability of our data. Clearly some adjustments are needed.</p>
+<p>Let us try building a model using just the simplest of the items: Basic type.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>df_basic <span class="ot">=</span> df <span class="sc">|&gt;</span> <span class="fu">filter</span>(Type<span class="sc">==</span><span class="st">"Basic"</span>)</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>model_basic<span class="ot">&lt;-</span><span class="fu">lm</span>(Gold.Cost<span class="sc">~</span> Health <span class="sc">+</span> Armor <span class="sc">+</span> Magic.Resistance<span class="sc">+</span>Attack.Damage<span class="sc">+</span>Attack.Speed<span class="sc">+</span>Critical.Strike.Chance<span class="sc">+</span>Ability.Power<span class="sc">+</span>Ability.Haste<span class="sc">+</span>Mana<span class="sc">+</span>Mana.Regen<span class="sc">+</span>Health.Regen, <span class="at">data=</span> df_basic)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_basic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Gold.Cost ~ Health + Armor + Magic.Resistance + 
+    Attack.Damage + Attack.Speed + Critical.Strike.Chance + Ability.Power + 
+    Ability.Haste + Mana + Mana.Regen + Health.Regen, data = df_basic)
+
+Residuals:
+         1          2          3          4          5          6          7 
+-3.034e+00 -1.719e+01  3.413e+00  2.220e-16  6.661e-16  2.220e-16  0.000e+00 
+         8          9         10         11         12         13         14 
+ 3.331e-15 -1.544e+01 -1.429e+00  4.441e-16  3.368e+01  1.354e-14  1.665e-15 
+        15 
+-1.554e-15 
+
+Coefficients:
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)             48.1914    23.2917   2.069 0.130363    
+Health                   2.3454     0.2217  10.577 0.001805 ** 
+Armor                   16.7872     2.2174   7.571 0.004780 ** 
+Magic.Resistance        17.5904     1.6631  10.577 0.001805 ** 
+Attack.Damage           31.7250     0.8983  35.315 4.99e-05 ***
+Attack.Speed            20.1809     3.3261   6.067 0.008986 ** 
+Critical.Strike.Chance  36.7872     2.2174  16.590 0.000477 ***
+Ability.Power           17.7421     0.5405  32.827 6.21e-05 ***
+Ability.Haste           40.3617     6.6523   6.067 0.008986 ** 
+Mana                     0.8394     0.1109   7.571 0.004780 ** 
+Mana.Regen               3.0362     0.6652   4.564 0.019725 *  
+Health.Regen             2.5181     0.3326   7.571 0.004780 ** 
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 23.74 on 3 degrees of freedom
+Multiple R-squared:  0.999, Adjusted R-squared:  0.9956 
+F-statistic:   286 on 11 and 3 DF,  p-value: 0.0003035</code></pre>
+</div>
+</div>
+<p>This model is much better. All coefficients are positive, p-values are high, and R^2 is .99. However, there is an issue: not every stat is present in a basic item. If we wanted to predict the gold cost of an item with Lifesteal, for example, our model would not be able to. What if instead of defining a “simple” item as one of basic type, we instead defined it as an item without a passive?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>df_nopassive <span class="ot">=</span> df <span class="sc">|&gt;</span> <span class="fu">filter</span>(Passive <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>model_nopassive<span class="ot">&lt;-</span><span class="fu">lm</span>(Gold.Cost<span class="sc">~</span> .<span class="sc">-</span>Item.Name <span class="sc">-</span>Type <span class="sc">-</span>TAGS , <span class="at">data=</span> df_nopassive)</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_nopassive)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Gold.Cost ~ . - Item.Name - Type - TAGS, data = df_nopassive)
+
+Residuals:
+    Min      1Q  Median      3Q     Max 
+-485.61  -50.87    0.00   59.30  254.40 
+
+Coefficients: (2 not defined because of singularities)
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            142.4175    56.4629   2.522 0.017198 *  
+Passive                      NA         NA      NA       NA    
+Health                   1.7178     0.3300   5.206 1.30e-05 ***
+Armor                   16.2665     3.3137   4.909 3.01e-05 ***
+Magic.Resistance        14.7251     3.1185   4.722 5.10e-05 ***
+Attack.Damage           26.3574     3.1070   8.483 1.82e-09 ***
+Attack.Speed            13.8016     3.5625   3.874 0.000539 ***
+Critical.Strike.Chance  36.0671     6.2479   5.773 2.64e-06 ***
+Ability.Power           16.3340     2.2093   7.393 3.09e-08 ***
+Ability.Haste           16.3204     7.1465   2.284 0.029640 *  
+Mana                     0.5755     0.4474   1.286 0.208204    
+Heal.and.Shield.Power   42.3734    23.6698   1.790 0.083522 .  
+Mana.Regen               2.3719     1.6788   1.413 0.167991    
+Lethality               41.3326    16.3630   2.526 0.017051 *  
+Critical.Strike.Damage  15.9701    10.3965   1.536 0.134995    
+Armor.Pen               43.3575     9.8135   4.418 0.000120 ***
+Magic.Pen               33.5636     6.0192   5.576 4.58e-06 ***
+Magic.Pen.Flat          27.5415    18.1818   1.515 0.140292    
+Life.Steal              26.8980    21.2014   1.269 0.214308    
+Omnivamp                33.6749    21.6381   1.556 0.130129    
+Slow.Resist              3.6459     9.5712   0.381 0.705948    
+Ult.Haste                    NA         NA      NA       NA    
+Health.Regen             2.4008     1.1100   2.163 0.038647 *  
+Health.Regen.Flat      -17.7859    13.3290  -1.334 0.192124    
+Tenacity                 6.1999     7.5548   0.821 0.418313    
+Movement.Speed          70.7406    21.1318   3.348 0.002207 ** 
+MS.Flat                 13.9352     3.3127   4.207 0.000216 ***
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 167.8 on 30 degrees of freedom
+Multiple R-squared:  0.9588,    Adjusted R-squared:  0.9259 
+F-statistic: 29.12 on 24 and 30 DF,  p-value: 8.253e-15</code></pre>
+</div>
+</div>
+<p>This model is quite good as well. It has an R^2 of .93, and the p-value problem persists, it is not as prevalent as in our initial mode, and this model accounts for nearly every stat. Not a bad model at all, but we can still do better.</p>
+<p>Our next step to take comes about from a more in-depth understanding of the dataset. Specifically, that Boot items and Starter items generally give far more stats than their gold costs would suggest. What happens if we exclude them from our model as well?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>df_simplenp <span class="ot">=</span> df <span class="sc">|&gt;</span> <span class="fu">filter</span>(Passive <span class="sc">==</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Boot"</span>, Type <span class="sc">!=</span> <span class="st">"Starter"</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>model_simplenp<span class="ot">&lt;-</span><span class="fu">lm</span>(Gold.Cost<span class="sc">~</span> .<span class="sc">-</span>Item.Name <span class="sc">-</span>Type <span class="sc">-</span>TAGS, <span class="at">data=</span> df_simplenp)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_simplenp)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Call:
+lm(formula = Gold.Cost ~ . - Item.Name - Type - TAGS, data = df_simplenp)
+
+Residuals:
+   Min     1Q Median     3Q    Max 
+-78.98 -37.18   0.00  27.44 128.91 
+
+Coefficients: (8 not defined because of singularities)
+                       Estimate Std. Error t value Pr(&gt;|t|)    
+(Intercept)            118.7701    22.2890   5.329 2.07e-05 ***
+Passive                      NA         NA      NA       NA    
+Health                   2.1922     0.1271  17.242 1.19e-14 ***
+Armor                   16.2709     1.2010  13.548 1.89e-12 ***
+Magic.Resistance        15.3465     1.1262  13.627 1.68e-12 ***
+Attack.Damage           31.0208     1.2123  25.589  &lt; 2e-16 ***
+Attack.Speed            17.6189     1.5219  11.577 4.51e-11 ***
+Critical.Strike.Chance  34.4770     2.3117  14.914 2.58e-13 ***
+Ability.Power           16.6282     0.8033  20.700 2.28e-16 ***
+Ability.Haste           28.1779     2.9495   9.554 1.80e-09 ***
+Mana                     0.4565     0.1607   2.841 0.009250 ** 
+Heal.and.Shield.Power   49.7786     8.5150   5.846 5.87e-06 ***
+Mana.Regen               1.6600     0.6045   2.746 0.011510 *  
+Lethality               27.3023     5.9338   4.601 0.000126 ***
+Critical.Strike.Damage   6.4248     3.9050   1.645 0.113509    
+Armor.Pen               39.4896     3.5108  11.248 7.95e-11 ***
+Magic.Pen               33.5862     2.1480  15.636 9.56e-14 ***
+Magic.Pen.Flat               NA         NA      NA       NA    
+Life.Steal              45.1311     8.9223   5.058 4.04e-05 ***
+Omnivamp                     NA         NA      NA       NA    
+Slow.Resist                  NA         NA      NA       NA    
+Ult.Haste                    NA         NA      NA       NA    
+Health.Regen             1.9323     0.4021   4.806 7.55e-05 ***
+Health.Regen.Flat            NA         NA      NA       NA    
+Tenacity                     NA         NA      NA       NA    
+Movement.Speed          56.7337     8.1406   6.969 4.20e-07 ***
+MS.Flat                      NA         NA      NA       NA    
+---
+Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+
+Residual standard error: 59.72 on 23 degrees of freedom
+Multiple R-squared:  0.9957,    Adjusted R-squared:  0.9923 
+F-statistic: 295.8 on 18 and 23 DF,  p-value: &lt; 2.2e-16</code></pre>
+</div>
+</div>
+<p>With an R^2 of .99, almost every stat being statistically significant, and no negative coefficients, we have developed a very accurate model. While it is true that we are missing some stats, they are only for the most rare. In fact, none of these missing stats are present in more than 3 items, with the exception of Flat Movement Speed, present exclusively in boots.</p>
+</section>
+<section id="error-interpretations" class="level1">
+<h1>Error Interpretations</h1>
+<p>Of course, a statistically accurate model does not perfectly predict an items gold cost. Take Phantom Dancer, for instance.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>df2 <span class="sc">|&gt;</span> <span class="fu">filter</span>( Item.Name <span class="sc">==</span> <span class="st">"Phantom Dancer"</span>) <span class="sc">|&gt;</span>   <span class="fu">select</span>(Item.Name, Gold.Cost, Passive, Attack.Speed,Critical.Strike.Chance, Movement.Speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>       Item.Name Gold.Cost Passive Attack.Speed Critical.Strike.Chance
+1 Phantom Dancer      2650       0           65                     25
+  Movement.Speed
+1             10</code></pre>
+</div>
+</div>
+<p>When placed into our model, we get</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fl">118.7701+17.6189</span><span class="sc">*</span>(<span class="dv">65</span>)<span class="sc">+</span> <span class="fl">34.4770</span><span class="sc">*</span>(<span class="dv">25</span>) <span class="sc">+</span> <span class="fl">56.7337</span><span class="sc">*</span>(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 2693.261</code></pre>
+</div>
+</div>
+<p>While relatively small, there is still a difference between our predicted cost and the real cost: Phantom Dancer costs nearly 75 gold more than our model suggests. We can interpret this difference as the gold efficiency of an item. By dividing the true cost by its predicted, we can evaluate how much of the gold cost was used in an items stats.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">118.7701</span> <span class="sc">+</span><span class="fl">17.6189</span><span class="sc">*</span>(<span class="dv">65</span>)<span class="sc">+</span> <span class="fl">34.4770</span><span class="sc">*</span>(<span class="dv">25</span>) <span class="sc">+</span> <span class="fl">56.7337</span><span class="sc">*</span>(<span class="dv">10</span>))<span class="sc">/</span><span class="dv">2650</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1.016325</code></pre>
+</div>
+</div>
+<p>Thus, we say that Phantom Dancer is a 101% gold efficient item.</p>
+<p>Another way to interpret error is as the strength of the item’s passive. Recall that we did not include items with passives in our model. This is because the strength of each item’s passive varies wildly, and would not produce very useful results. However, we can quantify that passive as a gold cost using our model. Take Navori Flickerblade, an item similar to Phantom Dancer but with a passive, for instance.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>df <span class="sc">|&gt;</span> <span class="fu">filter</span>( Item.Name <span class="sc">==</span> <span class="st">"Navori Flickerblade"</span>)<span class="sc">|&gt;</span>   <span class="fu">select</span>(Item.Name, Gold.Cost, Passive, Attack.Speed,Critical.Strike.Chance, Movement.Speed)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>            Item.Name Gold.Cost Passive Attack.Speed Critical.Strike.Chance
+1 Navori Flickerblade      2650       1           40                     25
+  Movement.Speed
+1              4</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fl">118.7701+17.6189</span><span class="sc">*</span>(<span class="dv">40</span>)<span class="sc">+</span> <span class="fl">34.4770</span><span class="sc">*</span>(<span class="dv">25</span>) <span class="sc">+</span> <span class="fl">56.7337</span><span class="sc">*</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 1912.386</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a>(<span class="fl">118.7701</span> <span class="sc">+</span><span class="fl">17.6189</span><span class="sc">*</span>(<span class="dv">40</span>)<span class="sc">+</span> <span class="fl">34.4770</span><span class="sc">*</span>(<span class="dv">25</span>) <span class="sc">+</span> <span class="fl">56.7337</span><span class="sc">*</span>(<span class="dv">4</span>))<span class="sc">/</span><span class="dv">2650</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.7216551</code></pre>
+</div>
+</div>
+<p>We find that it is only 72% gold efficient. We can surmise that the missing gold value is being spent on the item’s passive. If we assume that Navori Flickerblade is 100% gold efficient, we can calculate the gold value of its passive as</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="dv">2650</span> <span class="sc">-</span>(<span class="fl">118.7701</span> <span class="sc">+</span><span class="fl">17.6189</span><span class="sc">*</span>(<span class="dv">40</span>)<span class="sc">+</span> <span class="fl">34.4770</span><span class="sc">*</span>(<span class="dv">25</span>) <span class="sc">+</span> <span class="fl">56.7337</span><span class="sc">*</span>(<span class="dv">4</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 737.6141</code></pre>
+</div>
+</div>
+<p>With that, we have developed a model capable of predicting the gold cost of an item, determining an item’s gold efficiency, and determine the strength of a passive in terms of gold. Our final results are as follows.</p>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>df_math<span class="ot">=</span> df<span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span>Item.Name) </span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>DF_REAL<span class="ot">=</span> df<span class="sc">|&gt;</span><span class="fu">filter</span>(Passive <span class="sc">==</span> <span class="dv">0</span>, Type <span class="sc">!=</span> <span class="st">"Boot"</span>, Type <span class="sc">!=</span> <span class="st">"Starter"</span>)<span class="sc">|&gt;</span> <span class="fu">select</span>(<span class="sc">!</span><span class="fu">c</span>(Item.Name,Type,TAGS )) </span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>MODEL_REAL<span class="ot">&lt;-</span><span class="fu">lm</span>(Gold.Cost<span class="sc">~</span> ., <span class="at">data=</span> DF_REAL)</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Predicted <span class="ot">=</span> <span class="fu">predict</span>(MODEL_REAL,df_math)</span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Item.Name <span class="ot">=</span> df[,<span class="dv">1</span>]</span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Efficiency <span class="ot">=</span> df_math<span class="sc">$</span>Predicted<span class="sc">/</span>df_math<span class="sc">$</span>Gold.Cost</span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Passive_Value <span class="ot">=</span> df_math<span class="sc">$</span>Passive<span class="sc">*</span>( df_math<span class="sc">$</span>Gold.Cost <span class="sc">-</span> df_math<span class="sc">$</span>Predicted )</span>
+<span id="cb38-8"><a href="#cb38-8" aria-hidden="true" tabindex="-1"></a>df_math <span class="ot">=</span> df_math <span class="sc">|&gt;</span><span class="fu">select</span>(Item.Name,Passive,Gold.Cost,Predicted,Efficiency,Passive_Value)</span>
+<span id="cb38-9"><a href="#cb38-9" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Predicted<span class="ot">=</span><span class="fu">round</span>(df_math<span class="sc">$</span>Predicted,<span class="dv">2</span>)</span>
+<span id="cb38-10"><a href="#cb38-10" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Efficiency<span class="ot">=</span><span class="fu">round</span>(df_math<span class="sc">$</span>Efficiency,<span class="dv">2</span>)</span>
+<span id="cb38-11"><a href="#cb38-11" aria-hidden="true" tabindex="-1"></a>df_math<span class="sc">$</span>Passive_Value<span class="ot">=</span><span class="fu">round</span>(df_math<span class="sc">$</span>Passive_Value,<span class="dv">2</span>)</span>
+<span id="cb38-12"><a href="#cb38-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-13"><a href="#cb38-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-14"><a href="#cb38-14" aria-hidden="true" tabindex="-1"></a><span class="fu">reactable</span>(df_math, <span class="at">defaultPageSize =</span> <span class="dv">10</span>, <span class="at">searchable =</span> T, <span class="at">defaultColDef =</span> <span class="fu">colDef</span>(<span class="at">sortNALast =</span> <span class="cn">TRUE</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div class="reactable html-widget html-fill-item" id="htmlwidget-3091c0ca9ca7ee2dbcec" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-3091c0ca9ca7ee2dbcec">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Item.Name":["Amplifying Tome","B. F. Sword","Blasting Wand","Cloak of Agility","Cloth Armor","Dagger","Faerie Charm","Glowing Mote","Long Sword","Needlessly Large Rod","Null-Magic Mantle","Pickaxe","Rejuvenation Bead","Ruby Crystal","Sapphire Crystal","Berserker's Greaves","Boots","Boots of Swiftness","Gluttonous Greaves","Gluttonous Greaves (Stacked)","Ionian Boots of Lucidity","Mercury's Treads","Plated Steelcaps","Sorcerer's Shoes","Aether Wisp","Bami's Cinder","Bandleglass Mirror","Blighting Jewel","Bramble Vest","Catalyst of Aeons","Caulfield's Warhammer","Chain Vest","Crystalline Bracer","Executioner's Calling","Fated Ashes","Fiendish Codex","Forbidden Idol","Giant's Belt","Glacial Buckler","Haunting Guise","Hearthbound Axe","Hexdrinker","Hextech Alternator","Kindlegem","Last Whisper","Lifeline","Lost Chapter","Negatron Cloak","Noonquiver","Oblivion Orb","Phage","Quicksilver Sash","Rectrix","Recurve Bow","Scout's Slingshot","Seeker's Armguard","Serrated Dirk","Sheen","Spectre's Cowl","Steel Sigil","The Brutalizer","Tiamat","Tunneler","Vampiric Scepter","Verdant Barrier","Warden's Mail","Winged Moonplate","Zeal","The Golden Spatula","Ultra Hydra","Void Immolation","Wooglet's Witchcap","Abyssal Mask","Actualizer","Atma's Reckoning","Axiom Arc","Bandlepipes","Banshee's Veil","Bastionbreaker","Black Cleaver","Blackfire Torch","Blade of the Ruined King","Bloodletter's Curse","Bloodthirster","Chempunk Chainsword","Cosmic Drive","Cryptbloom","Dawncore","Dead Man's Plate","Death's Dance","Diadem of Songs","Dusk and Dawn","Echoes of Helia","Eclipse","Edge of Night","Endless Hunger","Essence Reaver","Experimental Hexplate","Fiendhunter Bolts","Fimbulwinter","Force of Nature","Frozen Heart","Guardian Angel","Guinsoo's Rageblade","Heartsteel","Hexoptics C44","Hextech Gunblade","Hextech Rocketbelt","Hollow Radiance","Horizon Focus","Hubris","Hullbreaker","Iceborn Gauntlet","Immortal Shieldbow","Imperial Mandate","Infinity Edge","Jak'Sho, The Protean","Kaenic Rookern","Knight's Vow","Kraken Slayer","Liandry's Torment","Lich Bane","Locket of the Iron Solari","Lord Dominik's Regards","Luden's Echo","Malignance","Maw of Malmortius","Mercurial Scimitar","Mikael's Blessing","Moonstone Renewer","Morellonomicon","Mortal Reminder","Muramana","Nashor's Tooth","Navori Flickerblade","Overlord's Bloodmail","Phantom Dancer","Profance Hydra","Protoplasm Harness","Rabadon's Deathcap","Randuin's Omen","Rapid Firecannon","Ravenous Hydra","Redemption","Riftmaker","Rite of Ruin","Rod of Ages","Rod of Ages (Stacked)","Runaan's Hurricane","Rylai's Crystal Scepter","Seraph's Embrace","Serpent's Fang","Serylda's Grudge","Shadowflame","Shurelya's Battlesong","Spear of Shojin","Spectral Cutlass","Spirit Visage","Staff of Flowing Water","Statikk Shiv","Sterak's Gage","Stormrazor","Stormsurge","Stridebreaker","Sundered Sky","Sunfire Aegis","Sword of Blossoming Dawn","Terminus","The Collector","Thornmail","Titanic Hydra","Trinity Force","Umbral Glaive","Unending Despair","Void Staff","Voltaic Cyclosword","Warmog's Armor","Wit's End","Youmuu's Ghostblade","Yun Tal Wildarrows","Zeke's Convergence","Zhonya's Hourglass","Doran's Blade","Doran's Bow","Doran's Helmet","Doran's Ring","Doran's Shield","Guardian's Blade","Guardian's Hammer","Guardian's Horn","Guardian's Orb"],"Passive":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,1,0,0,1,0,0,1,1,0,0,0,1,1,0,0,0,0,1,0,1,1,0,0,1,1,0,0,1,1,1,0,1,1,1,0,1,0,0,0,1,0,0,1,1,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,1,0,0,0,1,1,0,0,1,0],"Gold.Cost":[400,1300,850,600,300,250,200,250,350,1200,400,875,300,400,300,1100,300,1000,1100,1100,900,1250,1200,1100,900,900,900,1100,800,1300,1050,800,800,800,900,850,600,900,900,1300,1200,1300,1100,800,1450,1600,1200,850,1300,800,1100,1300,775,700,600,1600,1000,900,1250,1100,1337,1200,1150,900,1600,1000,800,1200,0,0,0,0,2650,2800,2200,2750,2750,3000,3000,3000,2800,3200,2900,3400,3000,3000,3000,2500,2900,3300,2250,3100,2200,2900,3000,3100,3050,3000,2650,2400,2800,2500,3200,3000,3000,2800,3000,2650,2800,2700,2800,3000,2900,3000,2400,3500,3200,2900,2300,3000,3000,2900,2200,3300,2750,2700,3100,3200,2300,2200,2850,3000,2900,2900,2650,3300,2650,2850,2600,3500,2700,2650,3300,2250,3100,2500,2600,2600,2650,2600,2900,2500,3000,3200,2200,3100,2800,2700,2250,3000,3200,3200,2800,3300,3100,2800,2500,3000,3000,2450,3300,3333,2800,2800,3000,3000,3100,2800,2800,3000,2200,3250,450,400,450,400,450,950,950,950,950],"Predicted":[451.33,1359.6,867.04,635.93,362.83,294.96,201.77,259.66,428.98,1199.6,425.7,894.29,312,447.59,255.72,647.34,118.77,118.77,118.77,118.77,400.55,425.7,525.54,118.77,844.55,588.48,899.11,971.09,606.9,947.61,1020.97,769.61,750.43,584.08,617.62,816.25,600,886.02,944.28,1056.05,1091.56,1277.95,867.04,838.98,1450,1257.74,1202.63,809.36,1273.62,534.47,1022.51,579.17,811.02,383.05,471.15,1190.67,1012.21,400.55,1287.56,1072.21,1312.58,894.29,1132.12,900,1167.56,769.61,784.14,1127.14,10949.32,9902.09,6256.65,6484.33,1670.46,2034.04,2342.82,2879.91,1612.22,3226.86,2739.02,2955.13,2286.49,2251.39,2499.13,3277.4,2923.84,2981.38,2937.03,1829.5,2007.86,3216.23,1577.94,2690.04,1910.25,2402.69,2627.38,2135.12,3095.29,2698.45,2000.48,2203.64,2066.62,2085.25,2557.11,1988.71,2284.94,2686.84,2689.86,2165.49,2084.5,2070.33,2598.14,2682.61,2750.13,2686.84,1788.13,3500,2308.81,2416.59,1683.05,2446.4,1774.11,2403.77,1787.5,3448.56,2337.27,2311.88,3016.55,2658.25,1852.82,1743.97,2555.81,3251.11,2083.68,2752.64,1912.39,2255.08,2693.26,2598.14,1997.62,2280.43,2106.34,1824.29,3099.36,1704.07,2472.67,2234.77,1643.33,2498.35,1969.12,2076.46,2443.7,2234.45,3319.51,1947.87,1807.28,3205.62,2306.28,2237.97,1687.82,3018.48,995.63,2972.21,1955.71,2786.54,2518.24,1981.35,2325.48,1666.06,2804.76,1667.91,2674.89,2916.74,2894.13,2231.85,3041.89,2379.72,2504.16,1690.31,2543.29,3324.59,1848.63,932.32,604.35,600.2,700.53,615.37,359.91,1800.89,1448.77,447.59,1279],"Efficiency":[1.13,1.05,1.02,1.06,1.21,1.18,1.01,1.04,1.23,1,1.06,1.02,1.04,1.12,0.85,0.59,0.4,0.12,0.11,0.11,0.45,0.34,0.44,0.11,0.94,0.65,1,0.88,0.76,0.73,0.97,0.96,0.94,0.73,0.69,0.96,1,0.98,1.05,0.81,0.91,0.98,0.79,1.05,1,0.79,1,0.95,0.98,0.67,0.93,0.45,1.05,0.55,0.79,0.74,1.01,0.45,1.03,0.97,0.98,0.75,0.98,1,0.73,0.77,0.98,0.94,"Inf","Inf","Inf","Inf",0.63,0.73,1.06,1.05,0.59,1.08,0.91,0.99,0.82,0.7,0.86,0.96,0.97,0.99,0.98,0.73,0.69,0.97,0.7,0.87,0.87,0.83,0.88,0.69,1.01,0.9,0.75,0.92,0.74,0.83,0.8,0.66,0.76,0.96,0.9,0.82,0.74,0.77,0.93,0.89,0.95,0.9,0.75,1,0.72,0.83,0.73,0.82,0.59,0.83,0.81,1.05,0.85,0.86,0.97,0.83,0.81,0.79,0.9,1.08,0.72,0.95,0.72,0.68,1.02,0.91,0.77,0.65,0.78,0.69,0.94,0.76,0.8,0.89,0.63,0.96,0.74,0.8,0.84,0.89,1.11,0.61,0.82,1.03,0.82,0.83,0.75,1.01,0.31,0.93,0.7,0.84,0.81,0.71,0.93,0.56,0.93,0.68,0.81,0.88,1.03,0.8,1.01,0.79,0.81,0.6,0.91,1.11,0.84,0.29,1.34,1.5,1.56,1.54,0.8,1.9,1.53,0.47,1.35],"Passive_Value":[-0,-0,-0,-0,-0,-0,-0,-0,-0,0,-0,-0,-0,-0,0,0,0,0,0,0,499.45,0,674.46,0,0,311.52,0,0,193.1,352.39,0,0,0,215.92,282.38,0,0,0,-0,243.95,0,22.05,232.96,-0,0,342.26,-2.63,0,0,265.53,77.49,720.83,-0,316.95,128.85,409.33,-0,499.45,-0,0,0,305.71,0,0,432.44,230.39,0,0,-10949.32,-9902.09,-6256.65,-6484.33,979.54,765.96,-142.82,-129.91,1137.78,-226.86,260.98,44.87,513.51,948.61,400.87,122.6,76.16,18.62,62.97,670.5,892.14,83.77,672.06,409.96,289.75,497.31,372.62,964.88,-45.29,301.55,649.52,196.36,733.38,414.75,642.89,1011.29,715.06,113.16,310.14,484.51,715.5,629.67,201.86,317.39,149.87,313.16,611.87,0,891.19,483.41,616.95,553.6,1225.89,496.23,412.5,-148.56,412.73,388.12,83.45,541.75,447.18,456.03,294.19,-251.11,816.32,147.36,737.61,1044.92,-0,251.86,602.38,1219.57,593.66,825.71,200.64,545.93,627.33,265.23,956.67,101.65,680.88,523.54,456.3,265.55,-319.51,1252.13,392.72,-105.62,493.72,462.03,562.18,-18.48,2204.37,227.79,844.29,513.46,581.76,818.65,174.52,1333.94,195.24,782.09,625.11,416.26,-94.13,568.15,-0,620.28,595.84,1109.69,256.71,-324.59,351.37,2317.68,-0,-0,-0,-215.37,90.09,-0,-0,502.41,-0]},"columns":[{"id":"Item.Name","name":"Item.Name","type":"character","sortNALast":true},{"id":"Passive","name":"Passive","type":"numeric","sortNALast":true},{"id":"Gold.Cost","name":"Gold.Cost","type":"numeric","sortNALast":true},{"id":"Predicted","name":"Predicted","type":"numeric","sortNALast":true},{"id":"Efficiency","name":"Efficiency","type":"numeric","sortNALast":true},{"id":"Passive_Value","name":"Passive_Value","type":"numeric","sortNALast":true}],"searchable":true,"defaultPageSize":10,"dataKey":"2b28cf86b62772c6b4d9e4aaa06865c9"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

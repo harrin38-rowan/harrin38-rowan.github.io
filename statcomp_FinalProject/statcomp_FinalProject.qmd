@@ -1,0 +1,286 @@
+---
+title: "Final Project"
+format: 
+  html: 
+    output-file: "final_project.html"
+---
+
+```{r}
+#| echo: false
+#| warning: false
+
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(reactable)
+library(plotly)
+library(crosstalk)
+library(leaflet)
+library(tibble)
+```
+
+```{r}
+#| code-fold: true
+#| warning: false
+#| echo: false
+df2 = read.csv("League_Items.csv") 
+
+df= df2|>
+  mutate(
+ Gold.Cost = ifelse(Gold.Cost == ".",
+ (0), Gold.Cost)) 
+df$Gold.Cost = as.numeric(df$Gold.Cost)
+
+```
+
+```{r}
+#| code-fold: true
+#| warning: false
+df$TAGS = 0*c(1:nrow(df))
+
+tags_vector = c("HP","AR","MR","AD","AS","CRIT","AP","AH","MANA","H&SP","MP5","LETH")
+test2=0*(1:12)
+key_vector = c("HP","AR","MR","AD","AS","CRIT","AP","AH","MANA","H&SP","MP5","LETH")
+
+for (j in 1:191) {
+  for (i in 1:12) {
+    tags_vector[i] = df[j,4+i]
+    if (is.na(tags_vector[i]) == F  ) {
+      test2[i]=TRUE
+    } else{
+      test2[i]=FALSE
+    }
+  }
+  
+  df[j,30] = paste(key_vector[as.logical(test2)], collapse = " ")
+  
+}
+```
+#Introduction
+League of Legends is a multiplayer online video game with tens of millions of players around the world. At the start of a match, you select a character. You can then spend gold you collect throughout the match on items to make your character stronger. These items will be the focus of our analysis.
+
+Each item provides your character with a selection of stats, each improving a different aspect of your character. The game has nearly 200 items, each providing at least one of twenty-five different stats. Some items also provide so-called passive effects, which cannot be quantified with just data entries. Suppose we wanted to determine the equivalent gold cost of these passives, or perhaps the relative gold efficiency of a given item, or even just the value-per-point of a specific stat. 
+
+# Filterable Table
+Let us begin by first familiarizing ourselves with the dataset. Here, we can see every item's name, gold cost, and stats provided. A passive of 0 means the item has no passive, while a passive of 1 means the item does possess a passive.
+```{r}
+#| code-fold: true
+#| warning: false
+sd <- SharedData$new(df, key = ~Item.Name)
+
+filter_checkbox("artist_checkbox", "Item Type", sd, ~Type, inline = T)
+
+filter_slider("name", "Gold Cost", sd, ~(Gold.Cost))
+
+reactable(sd, defaultPageSize = 10, searchable = T, defaultColDef = colDef(sortNALast = TRUE))
+```
+Note that item "Type", in general, denotes an item's complexity. Basic type items only have one stat and no passives, while Legendary items usually have at least 3 stats and commonly have passives. We will be removing Gift Type items from our tests, as they do not have a gold cost, but rather a non-quantifiable objective to complete.
+
+```{r}
+#| code-fold: true
+#| warning: false
+#| 
+df_ad= df |>
+  filter(Attack.Damage > 0, Type != "Gift") |> select(Gold.Cost, Attack.Damage)
+df_armor= df |>
+  filter(Armor > 0, Type != "Gift") |> select(Gold.Cost, Armor)
+df_mr= df |>
+  filter(Magic.Resistance > 0, Type != "Gift") |> select(Gold.Cost, Magic.Resistance)
+df_hp= df |>
+  filter(Health > 0, Type != "Gift") |> select(Gold.Cost, Health)
+df_as= df |>
+  filter(Attack.Speed > 0, Type != "Gift")|> select(Gold.Cost, Attack.Speed)
+df_ap= df |>
+  filter(Ability.Power > 0, Type != "Gift")|> select(Gold.Cost, Ability.Power)
+df_ah= df |>
+  filter(Ability.Haste > 0, Type != "Gift")|> select(Gold.Cost, Ability.Haste )
+df_leth= df |>
+  filter(Lethality > 0, Type != "Gift")|> select(Gold.Cost, Lethality)
+
+```
+
+# Correlations
+By plotting various stats of an item against said item's gold cost, and then determining the correlations, we can determine the relative gold cost of one stat vs another. Below are the correlations of some of the most commonly occuring stats.
+```{r}
+#| code-fold: true
+#| warning: false
+
+bscols(plot_ly(df_hp, y= ~Gold.Cost, x=~Health, type = "scatter", mode = 'markers' ),
+plot_ly(df_armor, y= ~Gold.Cost, x=~Armor, type = "scatter", mode = 'markers' ))
+bscols(
+cor(df_hp)[1,2] ,
+cor(df_armor)[1,2]
+)
+
+bscols(plot_ly(df_mr, y= ~Gold.Cost, x=~Magic.Resistance, type = "scatter", mode = 'markers' ),
+plot_ly(df_ad, y= ~Gold.Cost, x=~Attack.Damage, type = "scatter", mode = 'markers' ))
+bscols(
+cor(df_mr)[1,2] ,
+cor(df_ad)[1,2]
+)
+
+bscols(plot_ly(df_as, y= ~Gold.Cost, x=~Attack.Speed, type = "scatter", mode = 'markers' ),
+plot_ly(df_ap, y= ~Gold.Cost, x=~Ability.Power, type = "scatter", mode = 'markers' ))
+bscols(
+cor(df_as)[1,2] ,
+cor(df_ap)[1,2]
+)
+
+bscols(
+plot_ly(df_ah, y= ~Gold.Cost, x=~Ability.Haste, type = "scatter", mode = 'markers' ),
+plot_ly(df_leth, y= ~Gold.Cost, x=~Lethality, type = "scatter", mode = 'markers' ))
+bscols(
+cor(df_ah)[1,2] ,
+cor(df_leth)[1,2]
+)
+
+```
+Here we find some interesting results. First, see that every correlation is positive. This is unsurprising, as a negative correlation would suggest that an item actually gets cheaper the more of that stat it has. We are also able to compare stats relative to each other. For example, Attack Damage has a notably higher correlation than the rest, suggesting that it is one of the most important factors in determining the gold cost of an item. On the other hand, Ability Haste has a correlation of only about .5, meaning it is not a great predictor of cost. If we zoom in to the Attack Damage graph, we can see some other patterns.
+
+# Attack Damage
+```{r}
+#| code-fold: true
+#| warning: false
+
+df_ad= df |>
+  filter(Attack.Damage > 0, Type != "Gift") 
+
+plot_ly(df_ad, y= ~Gold.Cost, x=~Attack.Damage, type = "scatter", mode = 'markers', color = ~Type )
+
+```
+We can see some clear clusters appearing here. All of the epic items are grouped very near to each other. Also, the legendary items have a much wider variance of AD compared to their gold cost.
+
+
+
+# Regression
+```{r}
+#| code-fold: true
+#| warning: false
+
+df2=df
+for (j in 1:191) {
+  for (i in 1:30) {
+    if (is.na(df[j,i]) == T  ) {
+      df[j,i] = 0
+    }
+  }
+}
+
+```
+While our correlation method is useful for comparing our stats to each other, it is insufficient in predicting the cost of a hypothetical item with given stats. To do this, we instead use linear regression.
+Let us first try to use every item available to use.
+
+```{r}
+#| code-fold: false
+#| warning: false
+
+model_all<-lm(Gold.Cost~ .-Item.Name -Type -TAGS, data= df)
+
+summary(model_all)
+
+```
+This model immediately has some clear issues. Many stats have huge p-values, implying they are not statistically significant predictors for gold cost. This may be the case for a handful of stats, but not so many as this model would imply. Another issue is the presence of many negative coefficients. As discussed earlier, a negative relationship between a stat and cost makes no sense in reality. Finally, it has an adjusted R^2 of only .56, meaning it captures just over half of the total variability of our data. Clearly some adjustments are needed.
+
+Let us try building a model using just the simplest of the items: Basic type.
+
+```{r}
+#| code-fold: false
+#| warning: false
+
+
+df_basic = df |> filter(Type=="Basic")
+
+model_basic<-lm(Gold.Cost~ Health + Armor + Magic.Resistance+Attack.Damage+Attack.Speed+Critical.Strike.Chance+Ability.Power+Ability.Haste+Mana+Mana.Regen+Health.Regen, data= df_basic)
+
+summary(model_basic)
+```
+This model is much better. All coefficients are positive, p-values are high, and R^2 is .99. However, there is an issue: not every stat is present in a basic item. If we wanted to predict the gold cost of an item with Lifesteal, for example, our model would not be able to. What if instead of defining a "simple" item as one of basic type, we instead defined it as an item without a passive?
+```{r}
+#| code-fold: false
+#| warning: false
+
+df_nopassive = df |> filter(Passive == 0)
+model_nopassive<-lm(Gold.Cost~ .-Item.Name -Type -TAGS , data= df_nopassive)
+
+summary(model_nopassive)
+
+```
+This model is quite good as well. It has an R^2 of .93, and the p-value problem persists, it is not as prevalent as in our initial mode, and this model accounts for nearly every stat. Not a bad model at all, but we can still do better.
+
+Our next step to take comes about from a more in-depth understanding of the dataset. Specifically, that Boot items and Starter items generally give far more stats than their gold costs would suggest. What happens if we exclude them from our model as well?
+```{r}
+#| code-fold: false
+#| warning: false
+
+df_simplenp = df |> filter(Passive == 0, Type != "Boot", Type != "Starter")
+model_simplenp<-lm(Gold.Cost~ .-Item.Name -Type -TAGS, data= df_simplenp)
+summary(model_simplenp)
+
+```
+With an R^2 of .99, almost every stat being statistically significant, and no negative coefficients, we have developed a very accurate model. While it is true that we are missing some stats, they are only for the most rare. In fact, none of these missing stats are present in more than 3 items, with the exception of Flat Movement Speed, present exclusively in boots.
+
+# Error Interpretations
+Of course, a statistically accurate model does not perfectly predict an items gold cost. Take Phantom Dancer, for instance.
+```{r}
+#| code-fold: true
+#| warning: false
+
+df2 |> filter( Item.Name == "Phantom Dancer") |>   select(Item.Name, Gold.Cost, Passive, Attack.Speed,Critical.Strike.Chance, Movement.Speed)
+```
+When placed into our model, we get
+
+```{r}
+#| code-fold: false
+#| warning: false
+
+118.7701+17.6189*(65)+ 34.4770*(25) + 56.7337*(10)
+```
+While relatively small, there is still a difference between our predicted cost and the real cost: Phantom Dancer costs nearly 75 gold more than our model suggests. We can interpret this difference as the gold efficiency of an item. By dividing the true cost by its predicted, we can evaluate how much of the gold cost was used in an items stats.
+```{r}
+#| code-fold: false
+#| warning: false
+
+(118.7701 +17.6189*(65)+ 34.4770*(25) + 56.7337*(10))/2650
+```
+Thus, we say that Phantom Dancer is a 101% gold efficient item.
+
+Another way to interpret error is as the strength of the item's passive. Recall that we did not include items with passives in our model. This is because the strength of each item's passive varies wildly, and would not produce very useful results. However, we can quantify that passive as a gold cost using our model. Take Navori Flickerblade, an item similar to Phantom Dancer but with a passive, for instance.
+```{r}
+#| code-fold: false
+#| warning: false
+
+df |> filter( Item.Name == "Navori Flickerblade")|>   select(Item.Name, Gold.Cost, Passive, Attack.Speed,Critical.Strike.Chance, Movement.Speed)
+118.7701+17.6189*(40)+ 34.4770*(25) + 56.7337*(4)
+(118.7701 +17.6189*(40)+ 34.4770*(25) + 56.7337*(4))/2650
+
+```
+We find that it is only 72% gold efficient. We can surmise that the missing gold value is being spent on the item's passive. If we assume that Navori Flickerblade is 100% gold efficient, we can calculate the gold value of its passive as
+```{r}
+#| code-fold: false
+#| warning: false
+
+2650 -(118.7701 +17.6189*(40)+ 34.4770*(25) + 56.7337*(4))
+```
+
+With that, we have developed a model capable of predicting the gold cost of an item, determining an item's gold efficiency, and determine the strength of a passive in terms of gold. Our final results are as follows.
+
+```{r}
+#| code-fold: true
+#| warning: false
+
+df_math= df|> select(!Item.Name) 
+DF_REAL= df|>filter(Passive == 0, Type != "Boot", Type != "Starter")|> select(!c(Item.Name,Type,TAGS )) 
+MODEL_REAL<-lm(Gold.Cost~ ., data= DF_REAL)
+df_math$Predicted = predict(MODEL_REAL,df_math)
+df_math$Item.Name = df[,1]
+df_math$Efficiency = df_math$Predicted/df_math$Gold.Cost
+df_math$Passive_Value = df_math$Passive*( df_math$Gold.Cost - df_math$Predicted )
+df_math = df_math |>select(Item.Name,Passive,Gold.Cost,Predicted,Efficiency,Passive_Value)
+df_math$Predicted=round(df_math$Predicted,2)
+df_math$Efficiency=round(df_math$Efficiency,2)
+df_math$Passive_Value=round(df_math$Passive_Value,2)
+
+
+reactable(df_math, defaultPageSize = 10, searchable = T, defaultColDef = colDef(sortNALast = TRUE))
+
+```
