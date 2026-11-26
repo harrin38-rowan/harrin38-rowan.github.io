@@ -220,6 +220,8 @@ summary(model_simplenp)
 ```
 With an R^2 of .99, almost every stat being statistically significant, and no negative coefficients, we have developed a very accurate model. While it is true that we are missing some stats, they are only for the most rare. In fact, none of these missing stats are present in more than 3 items, with the exception of Flat Movement Speed, present exclusively in boots.
 
+From our model, we can see that Movement Speed, Lifesteal, and Heal & Shield Power are the most expensive stats, while Mana, Mana Regen, and Health Regen are remarkably low.
+
 # Error Interpretations
 Of course, a statistically accurate model does not perfectly predict an items gold cost. Take Phantom Dancer, for instance.
 ```{r}
