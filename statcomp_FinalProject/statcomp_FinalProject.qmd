@@ -2,6 +2,9 @@
 title: "Final Project"
 format: 
   html: 
+    backgroundcolor: "#A6D1CA"
+    mainfont: "Georgia, serif"
+    code-block-bg: "#f4f1f8"
     output-file: "final_project.html"
 ---
 
@@ -206,7 +209,7 @@ model_nopassive<-lm(Gold.Cost~ .-Item.Name -Type -TAGS , data= df_nopassive)
 summary(model_nopassive)
 
 ```
-This model is quite good as well. It has an R^2 of .93, and the p-value problem persists, it is not as prevalent as in our initial mode, and this model accounts for nearly every stat. Not a bad model at all, but we can still do better.
+This model is quite good as well. It has an R^2 of .93, and though the p-value problem persists, it is not as prevalent as in our initial model, and this model accounts for nearly every stat. Not a bad model at all, but we can still do better.
 
 Our next step to take comes about from a more in-depth understanding of the dataset. Specifically, that Boot items and Starter items generally give far more stats than their gold costs would suggest. What happens if we exclude them from our model as well?
 ```{r}
@@ -283,7 +286,21 @@ df_math$Predicted=round(df_math$Predicted,2)
 df_math$Efficiency=round(df_math$Efficiency,2)
 df_math$Passive_Value=round(df_math$Passive_Value,2)
 
+df_math$Residual = round(df_math$Gold.Cost - df_math$Predicted,2)
 
 reactable(df_math, defaultPageSize = 10, searchable = T, defaultColDef = colDef(sortNALast = TRUE))
 
 ```
+
+
+We have the following residual plot:
+```{r}
+#| code-fold: true
+#| warning: false
+
+df_math$Type = df$Type
+df_math= df_math|> filter(Item.Name != "The Golden Spatula",Item.Name != "Ultra Hydra",Item.Name != "Wooglet's Witchcap",Item.Name != "Void Immolation", Passive==0, Type!= "Boot",Type!="Starter") |> select(!Type)
+plot_ly(df_math, x= ~Predicted, y=~Residual, type = "scatter", mode = 'markers')
+
+```
+Not great, but could be worse.
